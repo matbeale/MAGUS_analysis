@@ -12,7 +12,7 @@ Make a clean environment
 \
 
 ```{r}
-packages.list <- c("tidyverse","treeio","ggtree","tidytree","treespace","ggnewscale","phytools","devtools","rPinecone","ape","RColorBrewer","lubridate","readxl","ggforce","ggstance","network","ggnetwork","igraph","intergraph","cowplot","ggridges","ggbeeswarm","scatterpie","maps","mapdata","ggrepel","readxl","Polychrome")
+packages.list <- c("tidyverse","treeio","ggtree","tidytree","treespace","ggnewscale","phytools","devtools","rPinecone","ape","RColorBrewer","lubridate","readxl","ggforce","ggstance","network","ggnetwork","igraph","intergraph","cowplot","ggridges","ggbeeswarm","scatterpie","maps","mapdata","ggrepel","readxl","Polychrome", "maps","mapdata","broom","ggrepel", "sf")
 
 for(pkg in packages.list){eval(bquote(library(.(pkg))))}
 ```
@@ -46,6 +46,11 @@ theme.text.size <- theme(text = element_text(size = standard.textsize))
 ```
 
 \
+Set some basic paths
+```{r}
+Figures.directory <- "Figures/"
+
+```
 
 \
 \
@@ -86,19 +91,21 @@ MAGUS_Tp_Zim1_Contextual.metadata <- MAGUS_Tp_Zim1_Contextual.metadata %>%
 Specify Colours
 
 ```{r}
+########################################################
 # TPA Lineage cols
 TPA_Lineage.cols <- data.frame(Lineage=sort(unique(MAGUS_Tp_Zim1_Contextual.metadata$TPA_Lineage)),stringsAsFactors=F)
 TPA_Lineage.cols$Lineage.col <- c("royalblue2", "indianred1")
 #c("#436eee", "#666666","#ff6a6a")
 TPA_Lineage.cols$Lineage <- factor(TPA_Lineage.cols$Lineage, levels=c("Nichols","SS14","outlier"))
 
-
+########################################################
 # Colouring for Continent
 continental.cols.brew2 <- data.frame(Continent=sort(unique(MAGUS_Tp_Zim1_Contextual.metadata$Continent)),stringsAsFactors=F)
 #continental.cols.brew2$continent.col <- c("#fec44f","#de2d26","#bdbdbd","#2171b5","#74c476","#c51b8a","#ec7014")
 continental.cols.brew2$continent.col <- c("#fec44f","#de2d26","#9f79ee","#2171b5","#74c476","#c51b8a","#ec7014")
 
 
+########################################################
 # Colouring for Country
 MAGUS_Tp_Zim1_Contextual.metadata %>% 
   group_by(Continent, Geo_Country) %>% 
@@ -120,7 +127,15 @@ continental.country.cols.brew3 <- data.frame(
 )
 continental.country.cols.brew3
 
+########################################################
+# Define specific colours for Provinces in South Africa
+SA_Region.cols <- data.frame(
+  stringsAsFactors = FALSE,
+  Geo_Region=c("Limpopo", "Gauteng", "North West", "Free State", "KwaZulu-Natal", "Eastern Cape", "Western Cape", "Northern Cape"), 
+  Geo_Region.col=c('#CDCD00','#e41a1c','#377eb8','#f781bf','#4daf4a','#984ea3','#ff7f00','#a65628'))
 
+
+########################################################
 #Examine sublineages from original 2021 Global paper
 Beale2021.sublineages.meta <- MAGUS_Tp_Zim1_Contextual.metadata %>%
   mutate(Beale2021_Sublineage=Beale_2021_Sublineage) %>%
@@ -131,7 +146,60 @@ Beale2021.sublineages.meta <- MAGUS_Tp_Zim1_Contextual.metadata %>%
 Beale.sublineages.cols <- data.frame(sublineage=c("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", NA, "Singleton"),
 sublineage.cols=c("#FC9272", "#EF3B2C", "#BAE4B3", "#74C476", "#238B45", "#FED98E", "#FE9929", "#C6DBEF", "#9ECAE1", "#6BAED6", "#3182BD", "#08519C", "#DADAEB", "#BCBDDC", "#9E9AC8", "#756BB1", "#54278F", "grey80", "grey60"))
 
+
+########################################################
+# Gender Color scheme
+TP_Gender.cols <- data.frame(Gender=c("Male", "Female", "Unknown"), Gender.col= c("#1f78b4","#fb9a99","#bfbfbf"))
+
+
+########################################################
+# Age-Group Color scheme
+MAGUS_Tp_Zim1_Contextual.metadata <- MAGUS_Tp_Zim1_Contextual.metadata %>% 
+  mutate(Patient_Age= ifelse(Patient_Age=='-',"Unknown", ifelse(Patient_Age %in% c("Neonate","Infant","Child"),"Child", ifelse(Patient_Age<16,"Child", ifelse(Patient_Age %in% c("16-24", "25-34", "35-44", "45+", "Unknown"), Patient_Age, "Unknown")))))
+
+TP_AgeGroup.cols <- data.frame(age_group=c("Child","16-24", "25-34", "35-44", "45+", "Unknown"),  age_group.cols=c(brewer.pal(n=5,"YlGnBu"),"#bfbfbf"))
+
 ```
+
+\
+```{r}
+data.frame(
+  stringsAsFactors = FALSE,
+                V1 = c("MAGUS_ZIM1_001",
+                       "MAGUS_ZIM1_002","MAGUS_ZIM1_003","MAGUS_ZIM1_004","MAGUS_ZIM1_005",
+                       "MAGUS_ZIM1_006","MAGUS_ZIM1_007","MAGUS_ZIM1_008",
+                       "MAGUS_ZIM1_009","MAGUS_ZIM1_010","MAGUS_ZIM1_011",
+                       "MAGUS_ZIM1_012","MAGUS_ZIM1_013","MAGUS_ZIM1_014",
+                       "MAGUS_ZIM1_015","MAGUS_ZIM1_016","MAGUS_ZIM1_017",
+                       "MAGUS_ZIM1_018","MAGUS_ZIM1_019","MAGUS_ZIM1_020",
+                       "MAGUS_ZIM1_021","MAGUS_ZIM1_037","MAGUS_Zim2_MZ192",
+                       "MAGUS_Zim2_MZ072","MAGUS_Zim2_MZ078","MAGUS_Zim2_MZ172",
+                       "MAGUS_Zim2_MZ178","MAGUS_Zim2_MZ230","MAGUS_Zim2_MZ263",
+                       "MAGUS_Zim2_MZ301","MAGUS_Zim2_MZ067","MAGUS_Zim2_MZ159",
+                       "MAGUS_Zim2_MZ259","MAGUS_Zim2_MZ069","MAGUS_Zim2_MZ071",
+                       "MAGUS_Zim2_MZ080","MAGUS_Zim2_MZ091","MAGUS_Zim2_MZ158",
+                       "MAGUS_Zim2_MZ185","MAGUS_Zim2_MZ186",
+                       "MAGUS_Zim2_MZ193","MAGUS_Zim2_MZ236","MAGUS_Zim2_MZ238",
+                       "MAGUS_Zim2_MZ306","MAGUS_Zim3_MZ266","MAGUS_Zim3_MZ354",
+                       "MAGUS_Zim3_MZ355","MAGUS_Zim3_MZ269","MAGUS_Zim3_MZ271",
+                       "MAGUS_Zim3_MZ288","MAGUS_Zim3_MZ294","MAGUS_Zim3_MZ309",
+                       "MAGUS_Zim3_MZ310","MAGUS_Zim3_MZ338","MAGUS_Zim3_MZ357",
+                       "MAGUS_Zim3_MZ377","MAGUS_Zim3_MZ382","MAGUS_Zim3_MZ383",
+                       "MAGUS_Zim3_MZ391","MAGUS_Zim3_MZ392",
+                       "MAGUS_Zim3_MZ393","MAGUS_Zim3_MZ276","MAGUS_Zim3_MZ290",
+                       "MAGUS_Zim3_MZ311","MAGUS_Zim3_MZ320","MAGUS_Zim3_MZ390"),
+                Age = c(24L,19L,17L,23L,25L,43L,
+                       27L,18L,35L,30L,17L,24L,20L,33L,25L,25L,16L,17L,
+                       54L,27L,20L,26L,23L,28L,22L,19L,26L,22L,57L,
+                       43L,32L,23L,26L,20L,30L,27L,38L,27L,27L,26L,
+                       25L,24L,43L,26L,27L,28L,18L,20L,20L,24L,33L,40L,
+                       19L,18L,28L,37L,26L,33L,43L,27L,24L,25L,32L,
+                       24L,19L,53L)
+) %>%
+  mutate(age_group= ifelse(as.numeric(Age)<=24, "18-24", ifelse(as.numeric(Age)>=25 & as.numeric(Age)<=34, "25-34", ifelse(as.numeric(Age)>=35 & as.numeric(Age)<=44, "35-44", ifelse(as.numeric(Age)>=45, "45+", "Unknown"))))) %>%
+  mutate(age_group=ifelse(is.na(age_group), "Unknown", age_group)) 
+```
+
 
 \
 Prepare metadata
@@ -489,8 +557,6 @@ p.TPA.MLtree.MAGUS <- gheatmap(p.TPA.MLtree.MAGUS,
   theme.text.size + theme(legend.key.size = unit(0.55,"line"),legend.position='right') +
   new_scale_fill()
 
-###ggsave(paste0("/Users/mb29/Treponema/South_Africa_Syphilis_2023/Analysis/gen_epi_plots/", "xxx",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
-
 
 # Add Info on African country samples 
 p.TPA.MLtree.MAGUS <- gheatmap(p.TPA.MLtree.MAGUS,
@@ -510,7 +576,7 @@ p.TPA.MLtree.MAGUS <- gheatmap(p.TPA.MLtree.MAGUS,
 
 p.TPA.MLtree.MAGUS
 
-###ggsave(plot=p.TPA.MLtree.MAGUS, paste0("/Users/mb29/Treponema/BMGF_STIs+Treponema_MAGUS_Project_2021-23/Treponema_Genome_Data/phylo/", "TPA_MAGUS_Global-MLtree.lineage+continent+African-country.meta.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
+#ggsave(plot=p.TPA.MLtree.MAGUS, paste0(Figures.directory, "TPA_MAGUS_Global-MLtree.lineage+continent+African-country.meta.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
 ```
 
 Repeat for Nichols and SS14 lineages\
@@ -575,7 +641,7 @@ p.MAGUS_Tp_SS14.tree <- gheatmap(p.MAGUS_Tp_SS14.tree,
   new_scale_fill()
 
 p.MAGUS_Tp_SS14.tree <- p.MAGUS_Tp_SS14.tree +
-  coord_cartesian(ylim=c(-75,filter(p.MAGUS_Tp_SS14.tree$data, isTip==T) %>% nrow() )) +
+  coord_cartesian(ylim=c(-90,filter(p.MAGUS_Tp_SS14.tree$data, isTip==T) %>% nrow() )) +
   labs(title=paste0("SS14 Lineage"," (n=",filter(p.MAGUS_Tp_SS14.tree$data, isTip==T) %>% nrow(),")" ))
 
 p.MAGUS_Tp_SS14.tree
@@ -629,12 +695,12 @@ p.MAGUS_Tp_Nichols.tree <- gheatmap(p.MAGUS_Tp_Nichols.tree,
   new_scale_fill()
 
 p.MAGUS_Tp_Nichols.tree <- p.MAGUS_Tp_Nichols.tree +
-  coord_cartesian(ylim=c(-25,filter(p.MAGUS_Tp_Nichols.tree$data, isTip==T) %>% nrow() )) +
+  coord_cartesian(ylim=c(-35,filter(p.MAGUS_Tp_Nichols.tree$data, isTip==T) %>% nrow() )) +
   labs(title=paste0("Nichols Lineage"," (n=",filter(p.MAGUS_Tp_Nichols.tree$data, isTip==T) %>% nrow(),")" ))
 
 p.MAGUS_Tp_Nichols.tree
 
-###ggsave(plot=p.TPA.MLtree.MAGUS, paste0("/Users/mb29/Treponema/BMGF_STIs+Treponema_MAGUS_Project_2021-23/Treponema_Genome_Data/phylo/", "TPA_MAGUS_Global-MLtree.lineage+continent+African-country.meta.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
+# ggsave(plot=p.TPA.MLtree.MAGUS, paste0("/Users/mb29/Treponema/BMGF_STIs+Treponema_MAGUS_Project_2021-23/Treponema_Genome_Data/phylo/", "TPA_MAGUS_Global-MLtree.lineage+continent+African-country.meta.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=220, device='pdf', dpi=400)
 ```
 
 \
@@ -647,6 +713,7 @@ p.MAGUS_Tp___Nichols.SS14.trees.wMetadata.combi <- plot_grid(p.MAGUS_Tp_Nichols.
 
 p.MAGUS_Tp___Nichols.SS14.trees.wMetadata.combi
 
+#ggsave(plot=p.MAGUS_Tp___Nichols.SS14.trees.wMetadata.combi, paste0(Figures.directory, "TPA_MAGUS_Global-MLtree.separate_SS14_Nicholes.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=220, device='pdf', dpi=400)
 ```
 
 \
@@ -724,8 +791,10 @@ p.TPA.MLtree.MAGUS_African
 ```
 
 ```{r, fig.height=8, fig.width=6}
-plot_grid(p.TPA.MLtree.MAGUS_African, p.MAGUS.metadata.Country.Africa.count.hbar.bubbleplot.combi, ncol=1,rel_heights = c(3,1) )
-#
+p.TPA.MLtree.MAGUS_African_with_bubbleplot <- plot_grid(p.TPA.MLtree.MAGUS_African, p.MAGUS.metadata.Country.Africa.count.hbar.bubbleplot.combi, ncol=1,rel_heights = c(3,1) )
+p.TPA.MLtree.MAGUS_African_with_bubbleplot
+
+# ggsave(plot=p.TPA.MLtree.MAGUS_African_with_bubbleplot, paste0(Figures.directory, "p.TPA.MLtree.MAGUS_African_with_bubbleplot.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
 ```
 
 \
@@ -850,7 +919,8 @@ p.MAGUS.metadata.Sublineage.date.bubbleplot_africa.vs.other2 <- MAGUS_Tp_Zim1_Co
   #guides(colour='none') +
   NULL
  p.MAGUS.metadata.Sublineage.date.bubbleplot_africa.vs.other2 
-  
+
+# ggsave(plot=p.MAGUS.metadata.Sublineage.date.bubbleplot_africa.vs.other2, paste0(Figures.directory, "p.MAGUS.metadata.Sublineage.date.bubbleplot_africa.vs.other2",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
 
 ```
 
@@ -1048,6 +1118,8 @@ p.p.collapsed_MAGUS_Africa.tree.gg.hm <- p.p.collapsed_MAGUS_Africa.tree.gg.hm %
   facet_widths(c(`Sample Count by Country` = 0.70))
 
 p.p.collapsed_MAGUS_Africa.tree.gg.hm
+
+#ggsave(plot=p.p.collapsed_MAGUS_Africa.tree.gg.hm, paste0(Figures.directory, "p.p.collapsed_MAGUS_Africa.tree_with_faceted-year+country-counts.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=140, device='pdf', dpi=400)
 
 ```
 
@@ -1292,7 +1364,11 @@ for (current.sublineage in as.character(MAGUS_Tp_African.sublineages.multicountr
   current.plot <- current.plot + labs(title=paste0("Sublineage ", current.sublineage, " (n=",current.tipcount,")"))
   sublineage.All.pyjar.plots.collated <- append(sublineage.All.pyjar.plots.collated, list(current.plot))
 }
-plot_grid(plotlist=sublineage.All.pyjar.plots.collated)
+p.sublineage.All.pyjar.plots.collated <- plot_grid(plotlist=sublineage.All.pyjar.plots.collated)
+
+p.sublineage.All.pyjar.plots.collated
+
+# ggsave(plot=p.sublineage.All.pyjar.plots.collated, paste0(Figures.directory, "p.sublineage.All.pyjar.plots.collated",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=280, height=240, device='pdf', dpi=400)
 ```
 
 So these larger 'Africa specific' sublineages occurr in multiple African countries (polyphetic). Suggests ongoing circulation Africa?
@@ -1321,9 +1397,10 @@ sublin1.subtree <- plot_grid(sublineage.All.shared_africa.global_pyjar.plots.col
 #add_extra_African_Country_track_to_tree(sublineage.All.shared_africa.global_pyjar.plots.collated[[1]], MAGUS_Tp_Zim1_Contextual.metadata, column_number = 4)
 
 sublin_multiContinent.subtree <- plot_grid(plotlist=sublineage.All.shared_africa.global_pyjar.plots.collated[2:5])
-plot_grid(sublin1.subtree, sublin_multiContinent.subtree, ncol=2, rel_widths = c(2,3))
 
+p.sublin_multiContinent.subtree.combi <- plot_grid(sublin1.subtree, sublin_multiContinent.subtree, ncol=2, rel_widths = c(2,3))
 
+#ggsave(plot=p.sublin_multiContinent.subtree.combi, paste0(Figures.directory, "p.sublin_multiContinent.subtree.combi",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=280, height=240, device='pdf', dpi=400)
 ```
 
 \
@@ -1384,16 +1461,16 @@ MAGUS_TP.nucleotide.diversity.compiled.file <- "/Users/mb29/Papers/MAGUS_Trepone
 MAGUS_TP.nucleotide.diversity.compiled <- read.csv(MAGUS_TP.nucleotide.diversity.compiled.file, sep="\t")
 
 
-MAGUS_TP.nucleotide.diversity.compiled %>% 
+p.MAGUS_TP.nucleotide.diversity.compiled <- MAGUS_TP.nucleotide.diversity.compiled %>% 
   filter(Aln_type!="SNPs") %>%
   ggplot(aes(x=TPA_Lineage, y=Pi, color=Region)) +
   geom_point(alpha=0.5, size=3) +
   facet_grid(Missing_sites_prop~.) +
   scale_y_log10() +
   theme_bw() + theme.text.size + legend.size
+p.MAGUS_TP.nucleotide.diversity.compiled
 
-
-MAGUS_TP.nucleotide.diversity.compiled %>% 
+p.MAGUS_TP.TajimasD.compiled <- MAGUS_TP.nucleotide.diversity.compiled %>% 
   filter(Aln_type!="SNPs") %>%
   ggplot(aes(x=TPA_Lineage, y=TajimasD, color=Region)) +
   geom_point(alpha=0.5, size=3) +
@@ -1401,6 +1478,9 @@ MAGUS_TP.nucleotide.diversity.compiled %>%
   coord_cartesian(ylim=c(-4,2)) +
   #scale_y_log10() +
   theme_bw() + theme.text.size + legend.size
+p.MAGUS_TP.TajimasD.compiled
+
+#ggsave(plot=p.MAGUS_TP.nucleotide.diversity.compiled, paste0(Figures.directory, "p.MAGUS_TP.nucleotide.diversity.compiled.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=120, height=120, device='pdf', dpi=400)
 ```
 
 \
@@ -1548,7 +1628,7 @@ MAGUS_Tp_Zim1.contextual.pyjar.cophenetic.SNP.dist.melt.meta %>%
   ggplot(aes(min.SNP.dist.to.other, is.African)) +
   geom_quasirandom()
   
-MAGUS_Tp_Zim1.contextual.pyjar.cophenetic.SNP.dist.melt.meta %>%
+p.cumulative_SNPdistance_to_nearest_sample <- MAGUS_Tp_Zim1.contextual.pyjar.cophenetic.SNP.dist.melt.meta %>%
   filter(same_sample=="Different") %>%
   left_join(select(MAGUS_Tp_Zim1_Contextual.metadata,c(Cleaned_fastq_id, Continent) ), by=c("Cleaned_fastq_id.T1"="Cleaned_fastq_id")) %>%
   mutate(is.African=ifelse(Continent=="Africa", "Africa","Global")) %>%
@@ -1565,7 +1645,9 @@ MAGUS_Tp_Zim1.contextual.pyjar.cophenetic.SNP.dist.melt.meta %>%
   labs(y="Cumulative fraction of genomes", x="SNP distance to nearest genome") + 
   scale_y_continuous(breaks=seq(0,1,0.1)) + coord_cartesian(ylim=c(0,1)) #+
   #scale_x_continuous(breaks=pretty)
+p.cumulative_SNPdistance_to_nearest_sample
   
+#ggsave(plot=p.cumulative_SNPdistance_to_nearest_sample, paste0(Figures.directory, "p.cumulative_SNPdistance_to_nearest_sample.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=120, height=120, device='pdf', dpi=400)
 ```
 
 \
@@ -1594,7 +1676,7 @@ p.MAGUS_Tp_All_Sublin_accumulation.obs
 ```
 
 \
-By Region
+By Region (continent)
 
 ```{r}
 MAGUS_Tp_Africa_Sublin_accumulation.raw <- MAGUS_Tp_Zim1_Contextual.metadata %>% 
@@ -1635,111 +1717,916 @@ p.MAGUS_Tp_Sublin_accumulation.obs_Africa.split_richness <- MAGUS_Tp_Sublin_accu
   theme_bw() + theme.text.size + legend.size +
   labs(x = "Countries Sampled", y = "Sublineage Richness")
 p.MAGUS_Tp_Sublin_accumulation.obs_Africa.split_richness 
+
+#ggsave(plot=p.MAGUS_Tp_Sublin_accumulation.obs_Africa.split_richness, paste0(Figures.directory, "p.MAGUS_Tp_Sublin_accumulation.obs_Africa.split_richness .",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=120, height=120, device='pdf', dpi=400)
 ```
 
 This is super striking. However, need to confirm that this isn't an issue with the sublineage calling issue already observed - that mixed clade from Africa.
 
 --- Check back here later ---
 
+
+
+
 \
 \
+\
+Do we similar patterns within countries? Look at best geospatially sampled countries
+- UK
+- South Africa
+- Sweden
+- Hungary
+- ?USA
+- ?Zimbabwe
+- ?Australia
+\
+```{r}
+# Work out countries that have a decent number of samples and that we have sufficient geographical spread
+d.regional.info.per.country <- MAGUS_Tp_Zim1_Contextual.metadata %>% 
+  filter(Geo_Region!="-") %>% 
+  group_by(Geo_Country, Geo_Region) %>%
+  summarise(Count=n()) %>%
+  mutate(country.count=sum(Count), regions.per.country=n()) %>%
+  filter(country.count>=20) %>%
+  filter(regions.per.country>=4)
+d.regional.info.per.country
+
+regionally.sampled.countries <- d.regional.info.per.country %>% 
+  distinct(Geo_Country) %>%
+  pull(Geo_Country)
+
+regionally.sampled.countries
+```
+\ 
+```{r}
+# Function to calculate sublineage accumulation by region (within a country)
+calculate_regional_sublineage_accumulation <- function(region){
+  Regional_Sublin_accumulation.raw.temp <- MAGUS_Tp_Zim1_Contextual.metadata %>% 
+  filter(Geo_Country==region) %>%
+  filter(Sublin.sing.num!="Singleton") %>%
+  group_by(Geo_Region, Sublin.num) %>%
+  summarise(count=n()) %>%
+  ungroup() %>%
+  pivot_wider(values_from = count, names_from = Sublin.num, values_fill = 0) %>%
+  select(-Geo_Region) %>% 
+  vegan::poolaccum(.) 
+  Regional_Sublin_accumulation.obs.temp <- data.frame(summary(Regional_Sublin_accumulation.raw.temp)$S, Geo_Country=region, check.names = FALSE)
+  return(Regional_Sublin_accumulation.obs.temp)
+}
+
+```
+
+
+\
+```{r}
+#c("UK", "South_Africa", "Sweden","Hungary")
+#regionally.sampled.countries
+
+MAGUS_Tp_Regional_Sublin_accumulation.combined <- NULL
+for (current.region in regionally.sampled.countries) {
+  MAGUS_Tp_Regional_Sublin_accumulation.temp <- calculate_regional_sublineage_accumulation(current.region)
+  MAGUS_Tp_Regional_Sublin_accumulation.combined <- rbind(MAGUS_Tp_Regional_Sublin_accumulation.combined, MAGUS_Tp_Regional_Sublin_accumulation.temp)
+}
+  
+
+p.MAGUS_Tp_Sublin_accumulation.obs_Regional.split <- MAGUS_Tp_Regional_Sublin_accumulation.combined %>%
+  ggplot(aes(x = N, y = S, group=Geo_Country, color=Geo_Country)) +
+  # Add confidence intervals
+  geom_ribbon(aes(ymin = `2.5%`, ymax = `97.5%`, fill=Geo_Country), alpha = 0.15, color="transparent") +
+  # Add observed richness line 
+  geom_line() + 
+  geom_point() +
+  theme_bw() + theme.text.size + legend.size +
+  labs(x = "Regions Sampled", y = "Sublineage Richness") +
+  scale_x_continuous(breaks=pretty) 
+p.MAGUS_Tp_Sublin_accumulation.obs_Regional.split 
+
+#ggsave(plot=p.MAGUS_Tp_Sublin_accumulation.obs_Regional.split, paste0(Figures.directory, "p.MAGUS_Tp_Sublin_accumulation.obs_Regional.split.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=120, height=120, device='pdf', dpi=400)
+
+# Bear in mind that USA is not a very fair comparison - too much temporal spread and very biased towards Seattle.
+```
+
+
+
+\
+\
+# Look at AMR data
+```{r}
+MAGUS_Tp_23s_calls.file <- "/Users/mb29/Papers/MAGUS_Treponema_Genomes__2024/MAGUS_analysis/Data/MAGUS_all_collated_23s_bcf-called.sites.2024-10-24.tsv"
+
+MAGUS_Tp_23s_SNPs <- read.csv(MAGUS_Tp_23s_calls.file, sep ="\t") %>%
+  mutate(SampleID=gsub("\\.bcf","", gsub("^.+\\/","",Sample))) %>%
+  select(-Sample) %>% relocate(SampleID)
+
+# Simple "resistant or sensitive"
+MAGUS_Tp_23s_SNPs <- MAGUS_Tp_23s_SNPs %>%
+  filter(DP_A2058G>=10 & DP_A2059G>=10) %>% 
+  select(-c(POS_A2058G, POS_A2059G)) %>%
+  mutate(is.Resistant=ifelse( (AltPerc_A2058G>=90 | AltPerc_A2059G>=90) ,"Resistant", 
+                             ifelse( (AltPerc_A2058G<10 & AltPerc_A2059G<10) , "Sensitive", "Mixed") )) 
+
+# More complicated allele info (and allow for heterozygous calls)
+MAGUS_Tp_23s_SNPs <-MAGUS_Tp_23s_SNPs %>% 
+  mutate(Resistance.allele = ifelse( (AltPerc_A2058G>=90 & AltPerc_A2059G>=90), "A2058G+A2059G", 
+                                     ifelse( (AltPerc_A2058G>=90 & AltPerc_A2059G<10), "A2058G", 
+                                             ifelse( (AltPerc_A2058G<10 & AltPerc_A2059G>=90), "A2059G", 
+                                                     ifelse( (AltPerc_A2058G>=10 & AltPerc_A2058G<90), "A2058G_Hetero", 
+                                                             ifelse( (AltPerc_A2059G>=10 & AltPerc_A2059G<90), "A2059G_Hetero",
+                                                     ifelse( (AltPerc_A2058G<10 & AltPerc_A2059G<10), "Sensitive", "Unknown" ))))))) %>%
+  arrange(Resistance.allele)
+
+# As above, but simplify the mixtures to 'uncertain'
+MAGUS_Tp_23s_SNPs <- MAGUS_Tp_23s_SNPs %>%
+  mutate(Resistance.allele.simple = ifelse(Resistance.allele=="A2058G","A2058G", 
+                                           ifelse(Resistance.allele=="A2059G", "A2059G", 
+                                                  ifelse(Resistance.allele %in% c("A2058G+A2059G", "A2058G_Hetero", "A2059G_Hetero"), "Uncertain", 
+                                                         ifelse(Resistance.allele=="Sensitive", "Sensitive", "Uncertain")))))
+
+
+MAGUS_Tp_23s_SNPs
+```
+Ok, why only 1015 samples - should be 1376...? Further investigation shows all the samples involved are Australian (from Taouk et al 2022). Detailed analysis shows that reads in that study mapping to part of the ribosomal operon were stripped before publication, meaning we can't recall AMR profiles in those samples. 
+\
+Add the key data back into the main spreadsheet
+```{r, fig.height=6, fig.width=6}
+MAGUS_Tp_Zim1_Contextual.metadata <- MAGUS_Tp_Zim1_Contextual.metadata %>%
+  left_join(select(MAGUS_Tp_23s_SNPs, SampleID, is.Resistant, Resistance.allele, Resistance.allele.simple), by=c("Cleaned_fastq_id"="SampleID"))
+
+TP_23S.colors <- data.frame(Resistance.allele.simple=c("A2058G","A2059G","Sensitive","Uncertain","Missing"), Resistance.allele.simple.col=c("red3", "blue","grey70", "purple","grey95") )
+
+
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  group_by(Sublin.sing.num, Resistance.allele) %>%
+  mutate(Resistance.allele.simple = ifelse(is.na(Resistance.allele.simple), "Missing", Resistance.allele.simple)) %>%
+  arrange(Resistance.allele.simple) %>%
+  mutate(Resistance.allele.simple = factor(Resistance.allele.simple, levels=(rev(c(TP_23S.colors$Resistance.allele.simple))))) %>%
+  ggplot(aes(y=Sublin.sing.num, fill=Resistance.allele.simple)) +
+  geom_barh(stat='count', position='fill', width=0.66) +
+  theme_bw() + theme.text.size + legend.size + 
+  scale_fill_manual(breaks=TP_23S.colors$Resistance.allele.simple, values=TP_23S.colors$Resistance.allele.simple.col) +
+  labs(y="Sublineage", x="Proportion Resistant",fill="Resistance\nAllele")
+  
+#, na.value = "grey95"
+```
+
+\
+Quickly look at patient metadata
+\
+```{r}
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  group_by(Patient_Gender) %>%
+  summarise(count=n())
+
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  group_by(Patient_SexualO) %>%
+  summarise(count=n())
+
+
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  mutate(Patient_Gender = ifelse(Patient_Gender=="-", "Unknown", Patient_Gender)) %>%
+  group_by(Continent, Patient_Gender) %>%
+  summarise(count=n()) %>%
+  mutate(total.count=sum(count)) %>%
+  mutate(perc=round((count/total.count)*100,1)) %>%
+  ggplot(aes(y=Continent, x=count, fill=Patient_Gender)) + 
+  geom_barh(stat='identity', position='stack', width=0.65) +
+  theme_bw() + theme.text.size + legend.size + 
+  scale_fill_manual(values=TP_Gender.cols$Gender.col, breaks=TP_Gender.cols$Gender, name="Patient\nGender")
+
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  mutate(Patient_Gender = ifelse(Patient_Gender=="-", "Unknown", Patient_Gender)) %>%
+  group_by(Sublin.sing.num, Patient_Gender) %>%
+  summarise(count=n()) %>%
+  mutate(total.count=sum(count)) %>%
+  mutate(perc=round((count/total.count)*100,1)) %>%
+  ggplot(aes(y=Sublin.sing.num, x=count, fill=Patient_Gender)) + 
+  geom_barh(stat='identity', position='stack', width=0.65) +
+  theme_bw() + theme.text.size + legend.size + 
+  scale_fill_manual(values=TP_Gender.cols$Gender.col, breaks=TP_Gender.cols$Gender, name="Patient\nGender")
+
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  filter(Continent=="Africa") %>%
+  mutate(Patient_Gender = ifelse(Patient_Gender=="-", "Unknown", Patient_Gender)) %>% 
+  group_by(Geo_Country, Patient_Gender) %>%
+  summarise(count=n())
+  
+
+
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  group_by(Sublin.sing.num, Patient_Age) %>%
+  summarise(count=n()) %>%
+  mutate(total.count=sum(count)) %>%
+  mutate(perc=round((count/total.count)*100,1)) %>%
+  ggplot(aes(y=Sublin.sing.num, x=count, fill=Patient_Age)) + 
+  geom_barh(stat='identity', position='stack', width=0.65) +
+  theme_bw() + theme.text.size + legend.size + 
+  scale_fill_manual(values=TP_AgeGroup.cols$age_group.cols, breaks=TP_AgeGroup.cols$age_group, name="Age\nGroup")
+```
+
 \
 \
 # Ok, now lets start looking at the South Africa dataset
 \
-Read in South Africa metadata
-
+See if we can do this using the master spreadsheet (rather than a separate one)
 ```{r}
-SA.NICD.Epi.metadata.file <- "/Users/mb29/Treponema/South_Africa_Syphilis_2023/Metadata/Final+2023_SouthAfrica_genome_sample_ids_with_metadata_11042024.xlsx"
+MAGUS_Tp_Zim1_Contextual.metadata__SA <- MAGUS_Tp_Zim1_Contextual.metadata %>%
+  filter(Geo_Country=="South_Africa") %>%
+  filter(Geo_Region!="-")
+MAGUS_Tp_Zim1_Contextual.metadata__SA
+```
 
-SA.NICD.Epi.metadata <- read_excel(SA.NICD.Epi.metadata.file, sheet='Combined 2007-2023')
 
-# Need to resolve odd dates from Excel import
-SA.NICD.Epi.metadata <- SA.NICD.Epi.metadata %>%
-  mutate(date.type=ifelse(grepl("^20..\\/..\\/..$", `Date (enrolment date)`), "date", ifelse(grepl("^4....$",`Date (enrolment date)`), "date_origin", "Other")))# %>%
-  #mutate(date.fix=ifelse(date.type=="date", ymd(`Date (enrolment date)`), ifelse(date.type=="date.origin", as.Date(`Date (enrolment date)`, origin = "1899-12-30"), NA)))
+\
+Examine sample distributions
+```{r}
+p.SA.province.year.histo <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  ggplot(aes(as.numeric(Sample_Year), fill=Geo_Region)) +
+  geom_histogram(binwidth = 1) +
+  scale_fill_manual(values=SA_Region.cols$Geo_Region.col, breaks=SA_Region.cols$Geo_Region) +
+  theme_bw() + theme.text.size + legend.size +
+  labs(x="Year", y="Sample Count", fill="Province") +
+  scale_x_continuous(breaks=seq(min(MAGUS_Tp_Zim1_Contextual.metadata__SA$Sample_Year),max(MAGUS_Tp_Zim1_Contextual.metadata__SA$Sample_Year),1)) +
+  x.theme.axis.rotate.angle
+p.SA.province.year.histo
 
-SA.NICD.Epi.metadata$Date <- as.Date(sapply(1:nrow(SA.NICD.Epi.metadata), function (x) ifelse(SA.NICD.Epi.metadata$date.type[x]=="date", as.character(ymd(SA.NICD.Epi.metadata$`Date (enrolment date)`[x])), ifelse(SA.NICD.Epi.metadata$date.type[x]=="date_origin", as.character(as.Date(as.numeric(SA.NICD.Epi.metadata$`Date (enrolment date)`[x]), origin = "1899-12-30")), "NA"))))
 
-SA.NICD.Epi.metadata$MonthYear <- lubridate::round_date(SA.NICD.Epi.metadata$Date, unit="month")
+p.SA.metadata.province.count.hbar <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  group_by(Geo_Region) %>%
+  summarise(Count=n()) %>% 
+  mutate(Geo_Region=factor(Geo_Region, levels=rev(SA_Region.cols$Geo_Region))) %>%
+  ggplot(aes(y=Geo_Region, x=Count, fill=Geo_Region)) +
+  geom_barh(stat='identity', position='stack', width=0.5,alpha=0.85) +
+  theme_bw() + theme.text.size + legend.size +
+  #x.theme.axis.rotate.angle +
+  geom_text(aes(y=Geo_Region, x=Count+2, label=Count), size=text.size.within) +
+  labs(y="Province", x="Sample Count", fill="Province") +
+  theme(legend.position = 'bottom') +
+  guides(fill=guide_legend(order=1, ncol=1, direction = 'vertical', byrow=T)) +
+  scale_fill_manual(values=SA_Region.cols$Geo_Region.col, breaks=SA_Region.cols$Geo_Region) +
+  x.theme.axis.rotate.angle
+p.SA.metadata.province.count.hbar
 
-SA.NICD.Epi.metadata <- SA.NICD.Epi.metadata %>% 
-  filter(SampleID_wsi %in% (filter(MAGUS_Tp_Zim1_Contextual.metadata, Geo_Country=="South_Africa") %>% pull(Sample_Name))) %>%
-  left_join( select(MAGUS_Tp_Zim1_Contextual.metadata, Sample_Name, Cleaned_fastq_id) , by=c("SampleID_wsi"="Sample_Name")) %>%
-  relocate(SampleID_wsi, Cleaned_fastq_id)
-
-SA.NICD.Epi.metadata
 ```
 \
-Do some additional processing and data cleaning
+\
+Do some plotting by Province
+
 ```{r}
-# Also create 'age group' range # 18-24, 25-34, 25-44, ≥45, Unknown
-SA.NICD.Epi.metadata <- SA.NICD.Epi.metadata %>%
-  mutate(age_group= ifelse(as.numeric(Age)<=24, "18-24", ifelse(as.numeric(Age)>=25 & as.numeric(Age)<=34, "25-34", ifelse(as.numeric(Age)>=35 & as.numeric(Age)<=44, "35-44", ifelse(as.numeric(Age)>=45, "45+", "Unknown"))))) %>%
-  mutate(age_group=ifelse(is.na(age_group), "Unknown", age_group)) #%>%
-SA.NICD.Epi.metadata$age_group <- factor(SA.NICD.Epi.metadata$age_group, levels=rev(c("18-24","25-34","35-44","45+","Unknown")))
-
-# Clean Gender (two types of 'missing data' - change both to 'unknown')
-SA.NICD.Epi.metadata <- SA.NICD.Epi.metadata %>%
-  mutate(Gender=ifelse(Gender=="Male", "Male", ifelse(Gender=="Female", "Female", "Unknown"))) %>% 
-  mutate(Gender=factor(Gender, levels=rev(c("Male", "Female", "Unknown"))))
-
-# Sexual Orientation
-SA.NICD.Epi.metadata <- SA.NICD.Epi.metadata %>%
-  mutate(`Sexual orientation`= ifelse(`Sexual orientation`=="Heterosexual", "Heterosexual", 
-                                    ifelse(`Sexual orientation`=="Homosexual", "Homosexual", 
-                                           ifelse(`Sexual orientation`=="Bisexual", "Bisexual", "Unknown")))) %>%
-  mutate(`Sexual orientation`= factor(`Sexual orientation`, levels=c("Heterosexual", "Homosexual", "Bisexual", "Unknown")))
+# make temporal bubbleplot of counts by region
+p.SA.region.date.bubbleplot <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  group_by(Geo_Region, Sample_Year) %>%
+  summarise(Count.per.region.year=n()) %>%
+  mutate(Geo_Region=factor(Geo_Region, levels=rev(SA_Region.cols$Geo_Region))) %>%
+  ggplot(aes(as.numeric(Sample_Year), Geo_Region, colour=Geo_Region)) +
+  geom_point(alpha=0.85, aes(size=Count.per.region.year)) +
+  geom_line(alpha=0.25) +
+  #guides(colour='none') +
+  scale_size_area(max_size = 7,breaks=c(1,2,4,8,14)) + 
+  guides(size=guide_legend(order=1, ncol=1, direction = 'vertical', byrow=T), color=guide_legend(order=2, nrow=3, direction = 'horizontal', byrow=T)) + 
+  theme_bw() +
+  theme.text.size + legend.size + theme(legend.position='bottom') +
+  scale_color_manual(values=SA_Region.cols$Geo_Region.col, breaks=SA_Region.cols$Geo_Region) +
+  scale_x_continuous(breaks=seq(2006,2023,2)) +
+  x.theme.axis.rotate.angle +
+  labs(y="Province", x="Sample Year", size="Count") +
+  theme(legend.position = 'bottom') +
+  guides(colour='none')
   
-
-# Gender Orientation
-SA.NICD.Epi.metadata <- SA.NICD.Epi.metadata %>%
-  mutate(Gender_Orientation = ifelse(Gender=="Male" & `Sexual orientation`=="Heterosexual", "MSW", 
-                                     ifelse(Gender=="Male" & `Sexual orientation`=="Homosexual", "MSM",
-           ifelse(Gender=="Male" & `Sexual orientation`=="Bisexual", "MSMW",
-                  ifelse(Gender=="Female" & `Sexual orientation`=="Heterosexual", "WSM",
-                         ifelse(Gender=="Female" & `Sexual orientation`=="Homosexual", "WSW", 
-                                ifelse(Gender=="Female" & `Sexual orientation`=="Bisexual","WSMW", 
-                                       ifelse(Gender=="Male" & `Sexual orientation`=="Unknown", "MUnknown", 
-                                              ifelse(Gender=="Female" & `Sexual orientation`=="Unknown", "FUnknown", "Unknown"))))))))) %>%
-  mutate(Gender_Orientation = factor(Gender_Orientation, levels=c("MSW","MSMW","WSM","WSW","MUnknown","Unknown"))) 
-
-# Clean up Travel history
-SA.NICD.Epi.metadata <- SA.NICD.Epi.metadata %>%
-  mutate(`Travel (Sex in another province)`=ifelse(`Travel (Sex in another province)`=="Yes","Yes", ifelse(`Travel (Sex in another province)`=="No","No", ifelse(is.na(`Travel (Sex in another province)`), "Unknown", "Unknown")))) %>%
-  mutate(`Travel (Which province)`=ifelse(`Travel (Which province)`=="No clinic working card", "Unknown", ifelse(`Travel (Which province)`=="Not recorded", "Unknown", `Travel (Which province)`))) %>%
-  mutate(SexOutsideSouthAfrica=ifelse(SexOutsideSouthAfrica=="Yes","Yes",ifelse(SexOutsideSouthAfrica=="No","No", ifelse(is.na(SexOutsideSouthAfrica),"Unknown","Unknown")))) %>%
-  mutate(`If Yes, which country(s)?`=ifelse(`If Yes, which country(s)?`=="Not recorded","Unknown", ifelse("No clinic working card","Unknown", `If Yes, which country(s)?`)))
-  
-# Clean up Sexual History
-SA.NICD.Epi.metadata <- SA.NICD.Epi.metadata %>% 
-  mutate(`Number of sex partners`=ifelse(`Number of sex partners`=="No clinic working card", "Unknown", ifelse(`Number of sex partners`=="Not recorded", "Unknown", ifelse(is.na(`Number of sex partners`), "Unknown", `Number of sex partners`)))) %>%
-  mutate(`Number of sex partners`=factor(`Number of sex partners`, levels=c("0","1","2","3","4","5","6","7","8","Unknown"))) %>% 
-  mutate(Casualpartner=ifelse(Casualpartner=="Yes","Yes", ifelse(Casualpartner=="No","No", "Unknown"))) %>%
-  mutate(Regularpartner=ifelse(Regularpartner=="Yes","Yes", ifelse(Regularpartner=="No","No", "Unknown"))) %>%
-  mutate(`Condom use`=ifelse(`Condom use`=="Yes","Yes", ifelse(`Condom use`=="No", "No,","Unknown"))) %>%
-  mutate(`Age First Sex`=ifelse(`Age First Sex`=="Not recorded","Unknown", ifelse(`Age First Sex`=="No clinic working card", "Unknown", `Age First Sex`))) %>%
-  mutate(`Age First Sex`=factor(`Age First Sex`, levels=c(10,13,14,15,16,17,18,19,20,21,22,23,26,29, "Unknown")))
-  
-  
-# Clean up Co-infection status
-SA.NICD.Epi.metadata <- SA.NICD.Epi.metadata %>%
-  mutate(resulthivtest=ifelse(resulthivtest=="Positive", "Positive", ifelse(resulthivtest=="Negative", "Negative", "Not recorded")))
+p.SA.region.date.bubbleplot  
 ```
 \
-Look at 23S resistance SNPs
+Look at Major Lineages in South Africa (SS14/Nichols)
 ```{r}
-SA_23S_SNPs.file <- "/Users/mb29/Treponema/South_Africa_Syphilis_2023/Analysis/23S_comp-mapping/SA-all+2023__23S_comp-mapping__compiled_2024-04-09.tsv"
+p.year.MLineage.histo <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  ggplot(aes(as.numeric(Sample_Year), fill=TPA_Lineage)) +
+  #geom_histogram(binwidth = 1) +
+  geom_bar(stat='count', width=0.65) + 
+  scale_fill_manual(breaks=TPA_Lineage.cols$Lineage, values=TPA_Lineage.cols$Lineage.col, name="TPA\nLineage") +
+  theme_bw() + theme.text.size + legend.size +
+  labs(x="Year", y="Sample Count", fill="TPA Lineage") +
+  scale_x_continuous(breaks=seq(min(MAGUS_Tp_Zim1_Contextual.metadata__SA$Sample_Year),max(MAGUS_Tp_Zim1_Contextual.metadata__SA$Sample_Year),1)) +
+  x.theme.axis.rotate.angle
+p.year.MLineage.histo
 
-SA_23S_SNPs <- read.csv(SA_23S_SNPs.file, sep ="\t")
+# 
+SA.MLineage.counts <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  dplyr::group_by(Geo_Region, TPA_Lineage) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.region=sum(Count)) %>%
+  dplyr::arrange(desc(TPA_Lineage), .by_group=T) %>%
+  dplyr::mutate(fraction=Count/total.region, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2))
 
-SA_23S_SNPs <- SA_23S_SNPs %>%
-  filter(DP_A2058G>=5 & DP_A2059G>=5) %>%
-  mutate(is.Resistant=ifelse(VariantPresent_A2058G=="Yes", "Resistant", 
-                          ifelse(VariantPresent_A2059G=="Yes", "Resistant", 
-                                 ifelse(VariantPresent_A2058G=="Hetero", "Hetero", 
-                                        ifelse(VariantPresent_A2059G=="Hetero", "Hetero", "Sensitive"))))) 
-SA_23S_SNPs
+p.SA.metadata.province.MLineage.hbar <- SA.MLineage.counts %>%
+  mutate(Geo_Region=factor(Geo_Region, levels=rev(SA_Region.cols$Geo_Region))) %>%
+  ggplot(aes(y=Geo_Region, x=Count, fill=TPA_Lineage)) +
+  geom_barh(stat='identity', position='fill', width=0.5,alpha=0.90) +
+  theme_bw() + theme.text.size + legend.size +
+  scale_fill_manual(breaks=TPA_Lineage.cols$Lineage, values=TPA_Lineage.cols$Lineage.col, name="TPA\nLineage") +
+  #x.theme.axis.rotate.angle +
+  geom_text(aes(y=Geo_Region, x=cum_fract.mid, label=Count), size=text.size.within) +
+  x.theme.axis.rotate.angle +
+  labs(y="Province", x="Sample Proportion") +
+  theme(legend.position = 'bottom') +
+  guides(fill=guide_legend(order=1, ncol=1, direction = 'vertical', byrow=T)) 
+p.SA.metadata.province.MLineage.hbar
+
+```
+\
+\
+Sublineages 
+```{r}
+p.SA.year.sublineage.histo <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  ggplot(aes(as.numeric(Sample_Year), fill=Sublin.sing.num)) +
+  #geom_histogram(binwidth = 1) +
+  geom_bar(stat='count', width=0.65) +
+  theme_bw() + theme.text.size + legend.size +
+  labs(x="Year", y="Sample Count", fill="TPA Lineage") +
+  scale_x_continuous(breaks=seq(min(MAGUS_Tp_Zim1_Contextual.metadata__SA$Sample_Year),max(MAGUS_Tp_Zim1_Contextual.metadata__SA$Sample_Year),1)) +
+  x.theme.axis.rotate.angle +
+  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="TPA\nSublineage") 
+p.SA.year.sublineage.histo
+
+# 
+SA.sublineage.counts <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  dplyr::group_by(Geo_Region, Sublin.sing.num) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.region=sum(Count)) %>%
+  dplyr::arrange(desc(Sublin.sing.num), .by_group=T) %>%
+  dplyr::mutate(fraction=Count/total.region, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2))
+
+p.SA.metadata.province.sublineage.hbar <- SA.sublineage.counts %>%
+  mutate(Geo_Region=factor(Geo_Region, levels=rev(SA_Region.cols$Geo_Region))) %>%
+  ggplot(aes(y=Geo_Region, x=Count, fill=Sublin.sing.num)) +
+  geom_barh(stat='identity', position='fill', width=0.5,alpha=0.90) +
+  theme_bw() + theme.text.size + legend.size +
+  geom_text(aes(y=Geo_Region, x=cum_fract.mid, label=Count), size=text.size.within) +
+  x.theme.axis.rotate.angle +
+  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="TPA\nSublineage") +
+  labs(y="Province", x="Sample Proportion", fill="Sublineage") + 
+  theme(legend.position = 'bottom') +
+  guides(fill=guide_legend(order=1, ncol=2, direction = 'vertical', byrow=F)) 
+p.SA.metadata.province.sublineage.hbar 
+
+
+```
+\
+\
+# Combination plot
+```{r, fig.height=6, fig.width=10}
+p.SA.region.distros.combo <- plot_grid(p.SA.region.date.bubbleplot + theme(plot.margin = unit(c(0.6, 0.2, 0, 0), "cm")), p.SA.metadata.province.count.hbar + y.theme.strip + theme(plot.margin = unit(c(0.6, 0.2, 0, 0), "cm")), p.SA.metadata.province.MLineage.hbar + y.theme.strip + theme(plot.margin = unit(c(0.6, 0.2, 0, 0), "cm")), p.SA.metadata.province.sublineage.hbar + y.theme.strip + theme(plot.margin = unit(c(0.6, 0.1, 0, 0), "cm")), nrow=1, align="h", axis="b", rel_widths = c(5,2,2,2), labels=c("B","C","D","E"), label_size = standard.textsize, label_y=0.995)
+p.SA.region.distros.combo
+```
+\
+Look at AMR trends
+```{r}
+MAGUS_Tp_Zim1_Contextual.metadata__SA %>%
+  group_by(is.Resistant, Sample_Year) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.region=sum(Count)) %>%
+  dplyr::mutate(fraction=Count/total.region, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2)) %>%
+  ggplot(aes(x=as.numeric(Sample_Year), y=is.Resistant)) +
+  geom_point(alpha=0.85, aes(size=Count)) +
+  scale_size_area(max_size = 7,breaks=c(1,2,4,8,14)) + 
+  guides(size=guide_legend(order=1, ncol=1, direction = 'vertical', byrow=T), color=guide_legend(order=2, nrow=3, direction = 'horizontal', byrow=T)) + 
+  theme_bw() +
+  theme.text.size + legend.size + theme(legend.position='bottom') +
+  labs(x="Year", y="Resistance")
+
+p.SA.macrolides_year.barplot <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>%
+  group_by(is.Resistant, Sample_Year) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.region=sum(Count)) %>%
+  dplyr::mutate(fraction=Count/total.region, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2)) %>%
+  ggplot() +
+  #geom_line(aes(x=as.numeric(Sample_Year), y=fraction, group=is.Resistant, color=is.Resistant)) +
+  geom_bar(stat='identity', position='stack', aes(x=as.numeric(Sample_Year), y=Count, fill=is.Resistant), width=0.65) +
+  theme_bw() + theme.text.size +
+  scale_x_continuous(breaks=seq(2006,2023,2)) +
+  x.theme.axis.rotate.angle +
+  labs(y="Sample Count", x="Collection Year", title="Macrolide Resistance by Year (South Africa)", fill="Resistance") +
+  scale_fill_manual(breaks=c("Resistant", "Mixed", "Sensitive"), values=c("grey5", "grey55", "grey90")) +
+  theme(legend.key.size = unit(0.55,"line"),legend.position='right') 
+p.SA.macrolides_year.barplot
+
+
 ```
 
+\
+Make new bar plot for revised sublineage distributions in South Africa
+```{r}
+# SA.sublineage.counts <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+#   filter(Geo_Country=="South_Africa") %>%
+#   #filter(Sub.lineage.sing!="Singleton") %>%
+#   filter(Geo_Region!="-") %>%
+#   dplyr::group_by(Geo_Region, Sublin.sing.num) %>%
+#   dplyr::summarise(Count=n()) %>%
+#   dplyr::mutate(total.region=sum(Count)) %>%
+#   dplyr::arrange((as.numeric(Sublin.sing.num)), .by_group=T) %>%
+#   dplyr::mutate(fraction=Count/total.region, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2)) 
+# 
+# 
+# 
+# p.SA.metadata.province.New_sublineage.hbar <- SA.sublineage.counts %>%
+#   mutate(Geo_Region=factor(Geo_Region, levels=rev(SA_Region.cols$Geo_Region))) %>%
+#   ggplot(aes(y=Geo_Region, x=Count, fill=Sublin.sing.num)) +
+#   geom_barh(stat='identity', position='fill', width=0.5,alpha=0.90) +
+#   theme_bw() + theme.text.size + legend.size +
+#   geom_text(aes(y=Geo_Region, x=cum_fract.mid, label=Count), size=text.size.within) +
+#   labs(y="Province", x="Sample Proportion", fill="Sublineage") + 
+#   x.theme.axis.rotate.angle +
+#   theme(legend.position = 'bottom') +
+#   scale_fill_manual(values=MAGUS.context.pinecone.colors$sublin.cols, breaks=MAGUS.context.pinecone.colors$Sublin.sing.num) +
+#   guides(fill=guide_legend(order=1, ncol=2, direction = 'vertical', byrow=F), color='none') +
+#   NULL
+# p.SA.metadata.province.New_sublineage.hbar
+
+
+```
+
+\
+# Combination plot (with this revised version)
+
+```{r, fig.height=6, fig.width=8}
+p.SA.region.distros.combo.2 <- plot_grid(p.SA.region.date.bubbleplot + theme(plot.margin = unit(c(0.6, 0.2, 0, 0), "cm")), p.SA.metadata.province.count.hbar + y.theme.strip + theme(plot.margin = unit(c(0.6, 0.2, 0, 0), "cm")), p.SA.metadata.province.MLineage.hbar + y.theme.strip + theme(plot.margin = unit(c(0.6, 0.2, 0, 0), "cm")), p.SA.metadata.province.New_sublineage.hbar + y.theme.strip + theme(plot.margin = unit(c(0.6, 0.1, 0, 0), "cm")), nrow=1, align="h", axis="tb", rel_widths = c(5,2,2,2), labels=c("B","C","D","E"), label_size = standard.textsize, label_y=0.995)
+p.SA.region.distros.combo.2
+```
+\
+# Analysis by sublineages
+\
+
+```{r}
+Temporal_SA.sublineages.counts <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  filter(Sample_Year!="-") %>%
+  dplyr::group_by(Sample_Year, Sublin.sing.num) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.Year=sum(Count)) %>%
+  dplyr::arrange((as.numeric(Sublin.sing.num)), .by_group=T) %>%
+  dplyr::mutate(fraction=Count/total.Year, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2)) 
+Temporal_SA.sublineages.counts
+
+
+p.temporal.sublineages.counts.bubbleplot <- Temporal_SA.sublineages.counts %>% 
+  #mutate(Sublin.sing.num=factor(Sublin.sing.num, levels=New_sublineages.in_SA_only.cols$SA.Sublineages.2023)) %>%
+  ggplot(aes(x=as.numeric(Sample_Year), y=Sublin.sing.num, color=Sublin.sing.num)) +
+  geom_point(alpha=0.75, aes(size=Count)) +
+  geom_line(alpha=0.35) +
+  scale_size_area(max_size = 7,breaks=c(1,2,5,10,12)) + 
+  theme_bw() + theme.text.size + legend.size + 
+  x.theme.axis.rotate.angle +
+  guides(color='none', size=guide_legend(order=1, nrow=1, direction = 'horizontal', byrow=T)) +
+  #scale_x_continuous(breaks=pretty) +
+  scale_x_continuous(breaks=seq(2006,2023,2)) +
+  scale_color_manual(values=MAGUS.context.pinecone.colors$sublin.cols, breaks=MAGUS.context.pinecone.colors$Sublin.sing.num) +
+  labs(y="Sublineage", x="Collection Year")
+p.temporal.sublineages.counts.bubbleplot
+  
+```
+\
+\ 
+AMR by lineage
+```{r}
+SA.sublineages.AMR.counts <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  filter(Geo_Country=="South_Africa") %>%
+  #filter(Sub.lineage.sing!="Singleton") %>%
+  filter(Sample_Year!="-") %>%
+  dplyr::group_by(is.Resistant, Sublin.sing.num) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.Year=sum(Count)) %>%
+  dplyr::arrange((as.numeric(Sublin.sing.num)), .by_group=T) %>%
+  dplyr::mutate(fraction=Count/total.Year, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2)) 
+SA.sublineages.AMR.counts
+
+p.SA.sublineages.vs.AMR.barhplot <- SA.sublineages.AMR.counts %>%
+  #mutate(Sub.lineage.sing=factor(Sublin.sing.num, levels=New_sublineages.in_SA_only.cols$SA.Sublineages.2023)) %>%
+  ggplot(aes(y=Sublin.sing.num, x=Count, fill=is.Resistant)) +
+  geom_barh(stat='identity', width=0.5) +
+  theme_bw() + theme.text.size + legend.size + 
+  x.theme.axis.rotate.angle +
+  scale_fill_manual(breaks=c("Resistant", "Mixed", "Sensitive"), values=c("grey5", "grey55", "grey80")) +
+  labs(y="Sublineage", x="Sample Count", fill="Macrolide\nResistance")
+p.SA.sublineages.vs.AMR.barhplot
+```
+
+\
+\
+Plot together
+```{r, fig.height=8, fig.width=8}
+p.sublineage_temporal_AMR.combiplot <- plot_grid(p.temporal.sublineages.counts.bubbleplot + theme(legend.position='bottom'), p.SA.sublineages.vs.AMR.barhplot + theme(legend.position='bottom') + y.theme.strip, ncol=2, rel_widths = c(3,2), align='h', labels = c("B","C"), label_size = 11, vjust=0.5)
+p.sublineage_temporal_AMR.combiplot
+
+p.SA.macrolides_year.barplot.combi <- plot_grid("",p.SA.macrolides_year.barplot + labs(title='') + theme(legend.position='none'),"", ncol=3, labels = c("","A",""), label_size = 11, rel_widths = c(1,3,1), align='h')
+
+
+
+p.SA.sublineages_AMR.combi3 <- plot_grid(p.SA.macrolides_year.barplot.combi, p.sublineage_temporal_AMR.combiplot, ncol=1, rel_heights = c(2,3))
+p.SA.sublineages_AMR.combi3
+
+#ggsave(plot=p.SA.sublineages_AMR.combi3, paste0("/Users/mb29/Treponema/South_Africa_Syphilis_2023/Analysis/gen_epi_plots/", "SA.TPA_sublineages_AMR.combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
+```
+\
+Can we break these relationships down by sublineage, year and region?
+```{r, fig.height=8, fig.width=6}
+Temporal_SA.sublineages.Region.counts <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  filter(Geo_Country=="South_Africa") %>%
+  #filter(Sub.lineage.sing!="Singleton") %>%
+  filter(Sample_Year!="-") %>%
+  dplyr::group_by(Sample_Year, Sublin.sing.num, Geo_Region) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.Year=sum(Count)) %>%
+  dplyr::arrange((as.numeric(Sublin.sing.num)), .by_group=T) %>%
+  dplyr::mutate(fraction=Count/total.Year, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2)) 
+Temporal_SA.sublineages.Region.counts
+
+
+p.temporal.sublineages.Region.counts.bubbleplot.facetwrap <- Temporal_SA.sublineages.Region.counts %>% 
+  filter(Geo_Region!="-") %>%
+  #mutate(Sub.lineage.sing=factor(Sublin.sing.num, levels=New_sublineages.in_SA_only.cols$SA.Sublineages.2023)) %>%
+  ggplot(aes(x=as.numeric(Sample_Year), y=Sublin.sing.num, color=Sublin.sing.num)) +
+  geom_point(alpha=0.75, aes(size=Count)) +
+  geom_line(alpha=0.35) +
+  facet_wrap(vars(Geo_Region)) +
+  scale_size_area(max_size = 5,breaks=c(1,2,4,8,10,12)) + 
+  theme_bw() + theme.text.size + legend.size + 
+  x.theme.axis.rotate.angle +
+  guides(color='none', size=guide_legend(order=1, nrow=1, direction = 'horizontal', byrow=T)) +
+  #scale_x_continuous(breaks=pretty) +
+  scale_x_continuous(breaks=seq(2006,2023,2)) +
+  scale_color_manual(values=MAGUS.context.pinecone.colors$sublin.cols, breaks=MAGUS.context.pinecone.colors$Sublin.sing.num) +
+  labs(y="Sublineage", x="Collection Year") +
+  theme(legend.position='bottom')
+p.temporal.sublineages.Region.counts.bubbleplot.facetwrap
+
+#ggsave(plot=p.temporal.sublineages.Region.counts.bubbleplot.facetwrap, paste0("/Users/mb29/Treponema/South_Africa_Syphilis_2023/Analysis/gen_epi_plots/", "SA.TPA_sublineages_Region.bubbleplot.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=160, height=160, device='pdf', dpi=400)
+
+```
+\
+\
+Specifically focus on Guateng (which has even distribution through time), and bring in AMR elements
+```{r, fig.height=8, fig.width=8}
+# Look at sample counts accross region
+p.temporal.Gauteng.total.counts.bar <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  filter(Geo_Country=="South_Africa") %>%
+  #mutate(Sublin.sing.num=factor(Sublin.sing.num, levels=New_sublineages.in_SA_only.cols$SA.Sublineages.2023)) %>%
+  filter(Geo_Region=="Gauteng") %>%
+  dplyr::group_by(Sample_Year) %>%
+  dplyr::summarise(Count=n()) %>%
+  mutate(Geo_Region="Gauteng") %>%
+  ggplot(aes(x=as.numeric(Sample_Year), y=Count)) +
+  geom_bar(position='stack', stat='identity', width=0.5) +
+  theme_bw() + theme.text.size + legend.size + 
+  scale_x_continuous(breaks=seq(2006,2023,2)) +
+  x.theme.axis.rotate.angle +
+  labs(y="Sample Count", x="Collection Year") #+
+  #geom_line(aes(group=Geo_Region), color="blue", alpha=0.5)
+p.temporal.Gauteng.total.counts.bar  
+
+# Look at AMR rates accross whole region
+p.temporal.Gauteng.AMR.counts.bar <-
+MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  filter(Geo_Country=="South_Africa") %>%
+  #mutate(Sublin.sing.num=factor(Sublin.sing.num, levels=New_sublineages.in_SA_only.cols$SA.Sublineages.2023)) %>%
+  filter(Geo_Region=="Gauteng") %>%
+  filter(Sample_Year!="-") %>%
+  filter(is.Resistant!="Hetero") %>%
+  dplyr::group_by(Sample_Year, is.Resistant) %>%
+  dplyr::summarise(Count=n()) %>%
+  ggplot(aes(x=as.numeric(Sample_Year), y=Count, fill=is.Resistant)) +
+  geom_bar(position='stack', stat='identity', width=0.5) +
+  theme_bw() + theme.text.size + legend.size + 
+  scale_x_continuous(breaks=seq(2006,2023,2)) +
+  x.theme.axis.rotate.angle +
+  scale_fill_manual(breaks=c("Resistant", "Mixed", "Sensitive"), values=c("grey5", "grey55", "grey90")) +
+  labs(y="Sample Count", x="Collection Year", fill="Macrolide\nResistance") +
+  theme(legend.position='bottom')
+p.temporal.Gauteng.AMR.counts.bar
+
+# Breakdown region by sublineage and resistance
+p.temporal.sublineages.Gauteng.AMR.counts.bubbleplot <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>% 
+  filter(Geo_Country=="South_Africa") %>%
+  #mutate(Sublin.sing.num=factor(Sublin.sing.num, levels=New_sublineages.in_SA_only.cols$SA.Sublineages.2023)) %>%
+  filter(Geo_Region=="Gauteng") %>%
+  filter(Sample_Year!="-") %>%
+  filter(is.Resistant!="Mixed") %>%
+  dplyr::group_by(Sample_Year, Sublin.sing.num, is.Resistant) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.Year=sum(Count)) %>%
+  dplyr::arrange((as.numeric(Sublin.sing.num)), .by_group=T) %>%
+  dplyr::mutate(fraction=Count/total.Year, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2)) %>%
+  ggplot(aes(x=as.numeric(Sample_Year), y=Sublin.sing.num, color=Sublin.sing.num)) +
+  geom_point(alpha=0.75, aes(size=Count)) +
+  geom_line(alpha=0.35) +
+  facet_grid(is.Resistant~., scales = "free_y", space = "free_y") +
+  scale_size_area(max_size = 7,breaks=c(1,2,5)) + 
+  theme_bw() + theme.text.size + legend.size + 
+  x.theme.axis.rotate.angle +
+  y.facet.text.rotate +
+  guides(color='none', size=guide_legend(order=1, nrow=1, direction = 'horizontal', byrow=T)) +
+  scale_x_continuous(breaks=seq(2006,2023,2)) +
+  scale_color_manual(values=MAGUS.context.pinecone.colors$sublin.cols, breaks=MAGUS.context.pinecone.colors$Sublin.sing.num) +
+  labs(y="Sublineage", x="Collection Year") +
+  theme(legend.position='bottom')
+p.temporal.sublineages.Gauteng.AMR.counts.bubbleplot
+
+
+#plot_grid(p.temporal.Gauteng.total.counts.bar + x.theme.strip, p.temporal.Gauteng.AMR.counts.bar + x.theme.strip + theme(legend.position = 'top'), p.temporal.sublineages.Gauteng.AMR.counts.bubbleplot, ncol=1, align=T, axis="lr", rel_heights = c(1,2,3))
+
+p.Gauteng.AMR_sublineage.breakdown.combi <- plot_grid(p.temporal.Gauteng.AMR.counts.bar + x.theme.strip + theme(legend.position = 'top'), p.temporal.sublineages.Gauteng.AMR.counts.bubbleplot, ncol=1, align=T, axis="lr", rel_heights = c(2,3), labels = "AUTO", label_size = 11)
+p.Gauteng.AMR_sublineage.breakdown.combi
+
+
+#ggsave(plot=p.Gauteng.AMR_sublineage.breakdown.combi, paste0("/Users/mb29/Treponema/South_Africa_Syphilis_2023/Analysis/gen_epi_plots/", "SA.TPA_sublineages_Gauteng.AMR_emergence-combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=160, height=160, device='pdf', dpi=400)
+```
+\
+
+Now look at other variables by sublineage
+```{r}
+# Sublineage counts
+p.SA.sublineage_hbar_counts <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>%
+  filter(Geo_Country=="South_Africa") %>% 
+  #filter(Sanger_Lane_ID_raw != "31822_1#28") %>% # exclude single SA sample from previous paper as no metadata
+  #mutate(Sublin.sing.num=factor(Sublin.sing.num, levels=New_sublineages.in_SA_only.cols$SA.Sublineages.2023)) %>%
+  #mutate(Geo_Region=factor(Geo_Region, levels=rev(SA_Region.cols$Geo_Region))) %>% 
+  dplyr::group_by(Sublin.sing.num) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.Year=sum(Count)) %>%
+  dplyr::arrange((as.numeric(Sublin.sing.num)), .by_group=T) %>%
+  dplyr::mutate(fraction=Count/total.Year, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2)) %>%
+  ggplot(aes(y=Sublin.sing.num, x=Count, fill=Sublin.sing.num)) +
+  geom_barh(stat='identity', width=0.5, position='stack') +
+  theme_bw() + theme.text.size + legend.size + 
+  x.theme.axis.rotate.angle +
+  scale_fill_manual(values=MAGUS.context.pinecone.colors$sublin.cols, breaks=MAGUS.context.pinecone.colors$Sublin.sing.num) +
+  geom_text(aes(y=Sublin.sing.num, x=Count+4, label=Count), size=text.size.within, show.legend=F) +
+  labs(y="Sublineage", x="Sample Count", fill="Sublineage")
+p.SA.sublineage_hbar_counts
+
+
+# HIV status
+p.SA.sublineage_vs_HIV <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>%
+  filter(Geo_Country=="South_Africa") %>% 
+  #filter(Sanger_Lane_ID_raw != "31822_1#28") %>% # exclude single SA sample from previous paper as no metadata
+  #mutate(Sublin.sing.num=factor(Sublin.sing.num, levels=New_sublineages.in_SA_only.cols$SA.Sublineages.2023)) %>%
+  mutate(HIV_Status=ifelse(HIV_Status=="-","Unknown",HIV_Status)) %>%
+  mutate(Geo_Region=factor(Geo_Region, levels=rev(SA_Region.cols$Geo_Region))) %>%
+  dplyr::group_by(Sublin.sing.num, HIV_Status) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.Year=sum(Count)) %>%
+  mutate(resulthivtest=factor(HIV_Status, levels=rev(c("Negative", "Positive", "Unknown")))) %>%
+  dplyr::arrange((as.numeric(Sublin.sing.num)), desc(as.factor(HIV_Status)), .by_group=T) %>%
+  dplyr::mutate(fraction=Count/total.Year, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2)) %>%
+  ggplot(aes(y=Sublin.sing.num, x=Count, fill=HIV_Status)) +
+  geom_barh(stat='identity', width=0.5, position='fill') +
+  theme_bw() + theme.text.size + legend.size + 
+  x.theme.axis.rotate.angle +
+  scale_fill_manual(breaks=c("Negative", "Positive", "Unknown"), values=c("#edf8b1", "#2c7fb8", "#bfbfbf"), na.value = "grey95") +
+  geom_text(aes(y=Sublin.sing.num, x=cum_fract.mid, label=Count, color=HIV_Status), size=text.size.within, show.legend=F) + 
+  scale_color_manual(breaks=c("Negative", "Positive", "Unknown"), values=c("grey5", "grey90", "grey5")) +
+  labs(y="Sublineage", x="Sample Proportion", fill="HIV\ntest")
+p.SA.sublineage_vs_HIV
+
+# Patient age group
+p.SA.sublineage_vs_AgeGroup <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>%
+  filter(Geo_Country=="South_Africa") %>% 
+  #filter(Sanger_Lane_ID_raw != "31822_1#28") %>% # exclude single SA sample from previous paper as no metadata
+  #mutate(Sub.lineage.sing=factor(Sublin.sing.num, levels=New_sublineages.in_SA_only.cols$SA.Sublineages.2023)) %>%
+  mutate(Geo_Region=factor(Geo_Region, levels=rev(SA_Region.cols$Geo_Region))) %>%
+  dplyr::group_by(Sublin.sing.num, Patient_Age) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.Year=sum(Count)) %>%
+  dplyr::arrange((as.numeric(Sublin.sing.num)), desc(Patient_Age), .by_group=T) %>%
+  dplyr::mutate(fraction=Count/total.Year, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2)) %>%
+  ggplot(aes(y=Sublin.sing.num, x=Count, fill=Patient_Age)) +
+  geom_barh(stat='identity', width=0.5, position='fill') +
+  theme_bw() + theme.text.size + legend.size + 
+  x.theme.axis.rotate.angle +
+  scale_fill_manual(breaks=TP_AgeGroup.cols$age_group, values=TP_AgeGroup.cols$age_group.cols) +
+  geom_text(aes(y=Sublin.sing.num, x=cum_fract.mid, label=Count, color=Patient_Age), size=text.size.within, show.legend=F) + 
+    scale_color_manual(breaks=TP_AgeGroup.cols$age_group, values=c("grey5", "grey5", "grey5", "grey5", "grey95","grey5")) +
+  labs(y="Sublineage", x="Sample Proportion", fill="Age\nGroup")
+p.SA.sublineage_vs_AgeGroup
+
+# Patient Gender
+p.SA.sublineage_vs_Gender <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>%
+  filter(Geo_Country=="South_Africa") %>% 
+  #filter(Sanger_Lane_ID_raw != "31822_1#28") %>% # exclude single SA sample from previous paper as no metadata
+  #mutate(Sublin.sing.num=factor(Sublin.sing.num, levels=New_sublineages.in_SA_only.cols$SA.Sublineages.2023)) %>%
+  mutate(Patient_Gender=ifelse(Patient_Gender=="-","Unknown",Patient_Gender)) %>%
+  mutate(Geo_Region=factor(Geo_Region, levels=rev(SA_Region.cols$Geo_Region))) %>%
+  dplyr::group_by(Sublin.sing.num, Patient_Gender) %>%
+  dplyr::summarise(Count=n()) %>%
+  dplyr::mutate(total.Year=sum(Count)) %>%
+  dplyr::arrange((as.numeric(Sublin.sing.num)), desc(Patient_Gender), .by_group=T) %>%
+  dplyr::mutate(fraction=Count/total.Year, cum_fract=cumsum(fraction), cum_fract.mid = cum_fract-(fraction/2)) %>%
+  ggplot(aes(y=Sublin.sing.num, x=Count, fill=Patient_Gender)) +
+  geom_barh(stat='identity', width=0.5, position='fill') +
+  theme_bw() + theme.text.size + legend.size + 
+  x.theme.axis.rotate.angle +
+  scale_fill_manual(breaks=TP_Gender.cols$Gender, values=TP_Gender.cols$Gender.col) +
+  geom_text(aes(y=Sublin.sing.num, x=cum_fract.mid, label=Count, color=Patient_Gender), size=text.size.within, show.legend=F) + 
+    scale_color_manual(breaks=TP_Gender.cols$Gender, values=c("grey90", "grey5", "grey5")) +
+  labs(y="Sublineage", x="Sample Proportion", fill="Gender")
+p.SA.sublineage_vs_Gender
+
+```
+\
+Make combined plots of metadata
+```{r, fig.width=8, fig.height=6}
+p.SA.sublineage.metadata.barplots.combi <- plot_grid(p.SA.sublineage_hbar_counts + theme(legend.position='bottom') + guides(fill=guide_legend(ncol=3, direction = 'vertical', byrow=F)),
+          p.SA.sublineage_vs_Gender + theme(legend.position='bottom') + y.theme.strip + guides(fill=guide_legend(ncol=1, direction = 'vertical', byrow=F)),
+          p.SA.sublineage_vs_AgeGroup + theme(legend.position='bottom') + y.theme.strip + guides(fill=guide_legend(ncol=2, direction = 'vertical', byrow=F)),
+          p.SA.sublineage_vs_HIV + theme(legend.position='bottom') + y.theme.strip + guides(fill=guide_legend(ncol=1, direction = 'vertical', byrow=F)), 
+          nrow=1, align="h", rel_widths = c(3,2,2,2), labels = c("A - Sublineage", "B - Gender", "C - Age", "D - HIV"), label_size = 11, vjust=1.10, scale=0.975)
+
+p.SA.sublineage.metadata.barplots.combi
+
+#ggsave(plot=p.SA.sublineage.metadata.barplots.combi, paste0("/Users/mb29/Treponema/South_Africa_Syphilis_2023/Analysis/gen_epi_plots/", "TPA_SA_sample-metadata-combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=150, device='pdf', dpi=400)
+```
+
+
+
+
+
+
+
+
+
+\
+\
+\
+\
+
+\ 
+# Mapping
+\
+Pull in shapefile map info for South Africa (now entirely recoded using `sf` - May 2024)
+```{r}
+#SA.map.shapefile.folder
+
+# Downloaded from https://data.humdata.org/dataset/cod-ab-zaf?
+# Data provided by OCHA (United Nations Office for the Coordination of Humanitarian Affairs)
+# Except where otherwise noted, content on this site is licensed under a Creative Commons Attribution 4.0 International license.
+
+SA.map.shapefile.folder <- "/Users/mb29/Treponema/South_Africa_Syphilis_2023/Analysis/SA_Shapefiles/zaf_adm_sadb_ocha_20201109_SHP"
+
+
+SA.shapefile <- st_read(SA.map.shapefile.folder, "zaf_admbnda_adm1_sadb_ocha_20201109")
+# Change CRS projection from `WGS 84` to local projection for South Africa (`Hartebeesthoek94`)
+# Ensures the map is projected as 'local', so pie charts remain circular (oval otherwise)
+#st_crs(SA.shapefile)
+st_crs(SA.shapefile) <- NA
+st_crs(SA.shapefile) <- 2048
+#st_crs(SA.shapefile)
+
+SA.mapdata <- st_drop_geometry(SA.shapefile) %>%
+  mutate(ADM1_EN = ifelse(ADM1_EN=="Nothern Cape","Northern Cape", ADM1_EN))
+SA.geometry <- SA.shapefile$geometry
+
+
+SA.centroids <- as.data.frame(cbind(SA.mapdata$ADM1_EN, st_coordinates(st_centroid(SA.geometry)) ) )
+colnames(SA.centroids) <- c("Province", "Long.cent","Lat.cent")
+SA.centroids <- SA.centroids %>% 
+  mutate(Long.cent= as.numeric(Long.cent), Lat.cent=as.numeric(Lat.cent)) %>%
+  mutate(Province = ifelse(Province=="Nothern Cape","Northern Cape", Province))
+
+```
+\
+Plot map
+```{r}
+SA.mapdata.gg <- SA.shapefile %>% 
+  #ggplot() + geom_sf(color="grey25", fill="darkseagreen3", size = 0.35, alpha=0.5, crs='Mercator') #+ geom_polygon()
+  ggplot() + ggrastr::rasterise(geom_sf(color="grey25", fill="darkseagreen3", size = 0.35, alpha=0.5), dpi=400) +
+  theme_nothing() +
+  NULL
+SA.mapdata.gg
+```
+\
+Make dataframes for scatterpies
+```{r}
+SA.metadata.with.cents.Year <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>%
+  group_by(Geo_Region, Sample_Year) %>%
+  summarise(Year.count=n()) %>%
+  mutate(count.province=sum(Year.count)) %>%
+  mutate(radius=(log(count.province+0.5,2))/4, radius.key=(2^(radius*4))-0.5) %>%
+  left_join(SA.centroids, by=c("Geo_Region"="Province")) %>%
+  pivot_wider(names_from="Sample_Year", values_from = "Year.count", values_fill=0) %>%
+  mutate(Geo_Region2=paste0(Geo_Region, "\n(n=",count.province,")"))
+SA.metadata.with.cents.Year
+
+
+SA.metadata.with.cents.MLineage <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>%
+  group_by(Geo_Region, TPA_Lineage) %>%
+  summarise(MLineage.count=n()) %>%
+  mutate(count.province=sum(MLineage.count)) %>%
+  mutate(radius=(log(count.province+0.5,2))/4, radius.key=(2^(radius*4))-0.5) %>%
+  left_join(SA.centroids, by=c("Geo_Region"="Province")) %>%
+  pivot_wider(names_from="TPA_Lineage", values_from = "MLineage.count", values_fill=0) %>%
+  mutate(Geo_Region2=paste0(Geo_Region, "\n(n=",count.province,")"))
+SA.metadata.with.cents.MLineage
+
+SA.metadata.with.cents.sublineage <- MAGUS_Tp_Zim1_Contextual.metadata__SA %>%
+  group_by(Geo_Region, Sublin.sing.num) %>%
+  summarise(sublineage.count=n()) %>%
+  mutate(count.province=sum(sublineage.count)) %>%
+  mutate(radius=(log(count.province+0.5,2))/4, radius.key=(2^(radius*4))-0.5) %>%
+  left_join(SA.centroids, by=c("Geo_Region"="Province")) %>%
+  pivot_wider(names_from="Sublin.sing.num", values_from = "sublineage.count", values_fill=0) %>%
+  mutate(Geo_Region2=paste0(Geo_Region, "\n(n=",count.province,")"))
+SA.metadata.with.cents.sublineage
+
+```
+\
+Fix issues with scatterpie legend
+```{r}
+# Copy and Paste from `scattterpie::geom_scatterpie_legend`
+geom_scatterpie_legend2 <- function (radius = NULL, breaks = NULL, x, y, n = 5, labeller) {
+  if (n <= 1) {
+    stop("The n argument requires larger than 1.")
+  }
+  if (is.null(breaks)) {
+    radius <- (scales::breaks_extended(n = n))(radius)  
+  } else {
+    radius <- breaks
+  }
+  label <- FALSE
+  if (!missing(labeller)) {
+    if (!inherits(labeller, "function")) {
+      stop("labeller should be a function for converting radius")
+    }
+    label <- TRUE
+  }
+  dd <- data.frame(r = radius, start = 0, end = 2 * pi, x = x, 
+                   y = y + radius - max(radius), maxr = max(radius))
+  if (label) {
+    dd$label <- labeller(dd$r)
+  }
+  else {
+    dd$label <- dd$r
+  }
+  list(geom_arc_bar(aes_(x0 = ~x, y0 = ~y, r0 = ~r, r = ~r, 
+                         start = ~start, end = ~end), data = dd, inherit.aes = FALSE), 
+       geom_segment(aes_(x = ~x, xend = ~x + maxr * 1.5, y = ~y + 
+                           r, yend = ~y + r), data = dd, inherit.aes = FALSE), 
+       geom_text(aes_(x = ~x + maxr * 1.6, y = ~y + r, label = ~label), size=text.size.within, 
+                 data = dd, hjust = "left", inherit.aes = FALSE))
+}
+```
+\
+\
+Make plot using new scatter_pie_legend2 function
+```{r}
+SA.gg.scatterpie.year <- SA.mapdata.gg + geom_scatterpie(data=SA.metadata.with.cents.Year, aes(Long.cent, Lat.cent, group=Geo_Region, r=radius), alpha=0.75, color="grey25", size=0.2, cols=as.factor(c(2008:2023))) +
+  scale_fill_viridis_d(option="A", name="Year", direction=-1) + 
+  #geom_scatterpie_legend2(radius=filter(SA.metadata.with.cents, radius!=0) %>% pull(radius), x=16, y=-26, n=3, labeller=function(x) round((2^(x*4))-0.5)) +
+  geom_scatterpie_legend2(radius=filter(SA.metadata.with.cents.Year, radius!=0) %>% pull(radius),breaks=(log(c(1,2,4,8,16,32)+0.5,2))/4, x=17, y=-26, n=3, labeller=function(x) round((2^(x*4))-0.5)) +
+  theme(legend.position = "left") + 
+  legend.size + theme.text.size +
+  geom_label_repel(data=SA.metadata.with.cents.Year, aes(Long.cent, Lat.cent, label=Geo_Region), size=text.size.within, nudge_x=-1.5, nudge_y=0.5, alpha=0.85) +
+  ggnewscale::new_scale_fill()
+SA.gg.scatterpie.year 
+
+
+SA.gg.scatterpie.MLineage <- SA.mapdata.gg + geom_scatterpie(data=SA.metadata.with.cents.MLineage, aes(Long.cent, Lat.cent, group=Geo_Region, r=radius), alpha=0.790, color="grey25", size=0.2, cols=c("Nichols","SS14")) +
+  scale_fill_manual(breaks=TPA_Lineage.cols$Lineage, values=TPA_Lineage.cols$Lineage.col, name="TPA\nLineage") +
+  geom_scatterpie_legend2(radius=filter(SA.metadata.with.cents.MLineage, radius!=0) %>% pull(radius),breaks=(log(c(1,2,4,8,16,32)+0.5,2))/4, x=17, y=-26, n=3, labeller=function(x) round((2^(x*4))-0.5)) +
+  theme(legend.position = "left") + 
+  legend.size + theme.text.size +
+  geom_label_repel(data=SA.metadata.with.cents.MLineage, aes(Long.cent, Lat.cent, label=Geo_Region), size=text.size.within, nudge_x=-1.15, nudge_y=-0.5, alpha=0.85, min.segment.length=1.0) +
+  ggnewscale::new_scale_fill()
+SA.gg.scatterpie.MLineage
+
+SA.gg.scatterpie.sublineage <- SA.mapdata.gg + geom_scatterpie(data=SA.metadata.with.cents.sublineage, aes(Long.cent, Lat.cent, group=Geo_Region, r=radius), alpha=0.790, color="grey25", size=0.2, cols=sort(unique(MAGUS_Tp_Zim1_Contextual.metadata__SA$Sublin.sing.num))) +
+  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage") +
+  geom_scatterpie_legend2(radius=filter(SA.metadata.with.cents.MLineage, radius!=0) %>% pull(radius),breaks=(log(c(1,2,4,8,16,32)+0.5,2))/4, x=17, y=-26, n=3, labeller=function(x) round((2^(x*4))-0.5)) +
+  theme(legend.position = "left") + 
+  legend.size + theme.text.size + labs(fill="Sublineage") +
+  geom_label_repel(data=SA.metadata.with.cents.sublineage, aes(Long.cent, Lat.cent, label=Geo_Region2), size=text.size.within-0.5, nudge_x=-1.15, nudge_y=-0.5, alpha=0.85, min.segment.length=1.0) +
+  ggnewscale::new_scale_fill()
+SA.gg.scatterpie.sublineage
+
+```
+\
+Make combination plot
+```{r, fig.width=8, fig.height=10}
+p.SA.gg.scatterpie.TPAlineage_region.sublineage.combi <- plot_grid(SA.gg.scatterpie.MLineage, p.SA.region.distros.combo.2, ncol=1, labels=c("A",""), label_size=standard.textsize, rel_heights = c(2,3))
+p.SA.gg.scatterpie.TPAlineage_region.sublineage.combi
+
+p.SA.gg.scatterpie.Sublineage_region.sublineage.combi <- plot_grid(SA.gg.scatterpie.sublineage, p.SA.region.distros.combo.2, ncol=1, labels=c("A",""), label_size=standard.textsize, rel_heights = c(2,3))
+p.SA.gg.scatterpie.Sublineage_region.sublineage.combi
+
+#ggsave(plot=p.SA.gg.scatterpie.New_sublineage_region.sublineage.combi, paste0("/Users/mb29/Treponema/South_Africa_Syphilis_2023/Analysis/gen_epi_plots/", "TPA_SA_Sample-distros+Map.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=190, height=185, device='pdf', dpi=800)
+
+```
+
+
+
+\
+check some BCCDC Nichols data in global paper
+```{r}
+BCCDC.Nichols.list  <- c("31963_2#5.Treponema.ds2500000-reads", "31822_1#3.Treponema.ds759188-reads", "31818_1#4.Treponema.ds1036532-reads", "31822_2#32.Treponema.ds918774-reads", "31963_2#8.Treponema.ds2500000-reads", "31818_1#10.Treponema.ds933524-reads", "31818_1#5.Treponema.ds1891107-reads", "31818_2#3.Treponema.ds424493-reads", "31818_2#18.Treponema.ds2500000-reads", "31818_1#12.Treponema.ds499601-reads", "31818_1#13.Treponema.ds689520-reads", "31818_1#14.Treponema.ds1297850-reads", "31818_1#16.Treponema.ds776110-reads", "31818_3#25.Treponema.ds377391-reads", "31818_2#8.Treponema.ds461909-reads", "31818_2#9.Treponema.ds620880-reads", "31818_1#20.Treponema.ds833104-reads")
+
+MAGUS_Tp_Zim1_Contextual.metadata %>% 
+  filter(MAGUS_Tp_Zim1_Contextual.metadata$Cleaned_fastq_id %in% BCCDC.Nichols.list) %>%
+  select(
+Sample_Name, Cleaned_fastq_id, TPA_Lineage, TPA_Lineage_outliers, Geo_Country)
+```
 
