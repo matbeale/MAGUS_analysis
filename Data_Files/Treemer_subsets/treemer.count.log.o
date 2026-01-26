@@ -1,0 +1,222 @@
+N of taxa in tree is : 1376
+
+Polytomies will be kept
+
+After the pair of leaves with the smallest distance is dentified Treemmer will prune one of the two leaves picked at random
+
+Treemmer will reduce the tree to [700, 600, 500, 400] leaves
+
+Treemmer will calculate the tree length decay
+
+Treemmer will prune 25 leaves at each iteration
+
+Treemmer will use 1 cpu(s)
+
+iter		1
+
+RTL :	0.999681259479967 N_seq:	1351
+
+iter		2
+
+RTL :	0.998606559540161 N_seq:	1326
+
+iter		3
+
+RTL :	0.9973706546093839 N_seq:	1301
+
+iter		4
+
+RTL :	0.9960272796846267 N_seq:	1276
+
+iter		5
+
+RTL :	0.9946839047598692 N_seq:	1251
+
+iter		6
+
+RTL :	0.9933405298351115 N_seq:	1226
+
+iter		7
+
+RTL :	0.991997154910354 N_seq:	1201
+
+iter		8
+
+RTL :	0.9906537799855968 N_seq:	1176
+
+iter		9
+
+RTL :	0.9893104050608393 N_seq:	1151
+
+iter		10
+
+RTL :	0.9879670301360819 N_seq:	1126
+
+iter		11
+
+RTL :	0.9866236552113243 N_seq:	1101
+
+iter		12
+
+RTL :	0.9852802802865667 N_seq:	1076
+
+iter		13
+
+RTL :	0.9839369053618094 N_seq:	1051
+
+iter		14
+
+RTL :	0.9825935304370518 N_seq:	1026
+
+iter		15
+
+RTL :	0.9812501555122946 N_seq:	1001
+
+iter		16
+
+RTL :	0.979906780587537 N_seq:	976
+
+iter		17
+
+RTL :	0.9785634056627796 N_seq:	951
+
+iter		18
+
+RTL :	0.9772200307380221 N_seq:	926
+
+iter		19
+
+RTL :	0.9758766558132647 N_seq:	901
+
+iter		20
+
+RTL :	0.9745332808885072 N_seq:	876
+
+iter		21
+
+RTL :	0.9731899059637497 N_seq:	851
+
+iter		22
+
+RTL :	0.9718465310389922 N_seq:	826
+
+iter		23
+
+RTL :	0.9705031561142348 N_seq:	801
+
+iter		24
+
+RTL :	0.9691597811894773 N_seq:	776
+
+iter		25
+
+RTL :	0.9678164062647199 N_seq:	751
+
+iter		26
+
+RTL :	0.9664730313399623 N_seq:	726
+
+iter		27
+
+RTL :	0.9651296564152049 N_seq:	701
+
+iter		28
+
+RTL :	0.9637862814904476 N_seq:	676
+
+iter		29
+
+RTL :	0.9621783534420605 N_seq:	651
+
+iter		30
+
+RTL :	0.9596354163394022 N_seq:	626
+
+iter		31
+
+RTL :	0.9545871415519984 N_seq:	601
+
+iter		32
+
+RTL :	0.9488037177178374 N_seq:	576
+
+iter		33
+
+RTL :	0.9421118758615917 N_seq:	551
+
+iter		34
+
+RTL :	0.9345428315427858 N_seq:	526
+
+iter		35
+
+RTL :	0.9289365974788697 N_seq:	501
+
+iter		36
+
+RTL :	0.9203973574847506 N_seq:	476
+
+iter		37
+
+RTL :	0.9095892841658849 N_seq:	451
+
+iter		38
+
+RTL :	0.8986948528256635 N_seq:	426
+
+iter		39
+
+RTL :	0.8866562531023808 N_seq:	401
+
+iter		40
+
+RTL :	0.8747665933193066 N_seq:	376
+
+ If you use Treemmer, please cite:
+
+ "Treemmer: a tool to reduce large phylogenetic datasets with minimal loss of diversity" Menardo et. al., BMC Bioinformatics (2018) 19:164
+
+
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@node-12-7-3>
+Subject: Job 885428: <treemer.count.log> in cluster <farm22> Done
+
+Job <treemer.count.log> was submitted from host <farm22-head2> by user <mb29> in cluster <farm22> at Fri Jan 31 10:58:47 2025
+Job was executed on host(s) <node-12-7-3>, in queue <normal>, as user <mb29> in cluster <farm22> at Fri Jan 31 10:58:48 2025
+</nfs/users/nfs_m/mb29> was used as the home directory.
+</data/pam/team216/mb29/scratch/Treponema/MAGUS_TP_Genomes_2023/Mixed_batch1_10-2024/analysis/phylo/BEAST/BEAST_2025-01-31/treemer_subsampling> was used as the working directory.
+Started at Fri Jan 31 10:58:48 2025
+Terminated at Fri Jan 31 11:00:02 2025
+Results reported at Fri Jan 31 11:00:02 2025
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+Treemmer_v0.3.py MAGUS_Zim123+other_+SA+Sena+Contextual___2024-10-04.gubbins-filt.SNPs.MFP-test.rehashed.treefile -r 25 -X 700 600 500 400 -np
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   66.49 sec.
+    Max Memory :                                 64 MB
+    Average Memory :                             57.27 MB
+    Total Requested Memory :                     16000.00 MB
+    Delta Memory :                               15936.00 MB
+    Max Swap :                                   -
+    Max Processes :                              5
+    Max Threads :                                13
+    Run time :                                   73 sec.
+    Turnaround time :                            75 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <treemer.count.log.e> for stderr output of this job.
+
