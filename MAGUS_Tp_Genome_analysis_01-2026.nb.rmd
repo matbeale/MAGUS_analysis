@@ -51,7 +51,8 @@ Set some basic paths
 #Figures.directory <- "Figures/"
 #Data_directory <- "/Users/mb29/Papers/MAGUS_Treponema_Genomes__2024/MAGUS_analysis/Data/"
 
-Data_directory <- "/Users/mb29/Papers/MAGUS_Treponema_Genomes__2024/MAGUS_analysis/Data_Files/"
+#Data_directory <- "/Users/mb29/Papers/MAGUS_Treponema_Genomes__2024/MAGUS_analysis/Data_Files/"
+Data_directory <- "Data_Files/"
 Figures.directory <- "Figures_drafting/"
 
 ```
@@ -61,12 +62,6 @@ Specify some input files and clean datasets
 ```{r, warning=FALSE}
 
 ################################################################################################
-#MAGUS_Tp_Zim1_Contextual.metadata.file <- "/Users/mb29/Treponema/Expanded_Global_Sequencing/Global_Sequence_Collection_Info_update-10-2025.xlsx"
-
-#MAGUS_Tp_Zim1_Contextual.metadata <- read_excel(MAGUS_Tp_Zim1_Contextual.metadata.file, sheet="All_Tpal_genomes_03-2024")
-# MAGUS_Tp_Zim1_Contextual.metadata <- MAGUS_Tp_Zim1_Contextual.metadata %>% 
-#   filter(Species=="TPA", Study_Type %notin% c("ancient-DNA", "Nichols-Passage"))
-
 # Main Metadata sheet
 MAGUS_Tp_Zim1_Contextual.metadata.file <- paste0(Data_directory, "SuppTable1_MAGUS_All-Genome-Metadata.csv")
 MAGUS_Tp_Zim1_Contextual.metadata <- read.csv(MAGUS_Tp_Zim1_Contextual.metadata.file)
@@ -90,7 +85,7 @@ MAGUS_Tp_Zim1.contextual.pyjar.phylo.file <- paste0(Data_directory,"MAGUS_Zim123
 # Africa files
 Africa.shapefile.folder <- paste0(Data_directory,"open.Africa_Shapefile/8e76854e-6afa-4b3e-9efa-42594d22176c")
 
-# South Africa files
+# South Africa files (admin level 1)
 SA.map.shapefile.folder <- paste0(Data_directory, "zaf_adm_sadb_ocha_20201109_SHP")
 
 
@@ -4374,9 +4369,6 @@ p.R2Tip_Lineage.comparison_combi
 \
 Pull in beast tree
 ```{r}
-#beast.folder <- "/Users/mb29/Treponema/BMGF_STIs+Treponema_MAGUS_Project_2021-23/Treponema_Genome_Data/phylo/BEAST/BEAST_2025-02-07/BEAST_results/"
-
-
 # Read in tree
 beast.tree <- read.beast(beast.tree.file)
 # Simplify tip labels
