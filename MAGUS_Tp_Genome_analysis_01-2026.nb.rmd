@@ -53,7 +53,7 @@ Set some basic paths
 
 #Data_directory <- "/Users/mb29/Papers/MAGUS_Treponema_Genomes__2024/MAGUS_analysis/Data_Files/"
 Data_directory <- "Data_Files/"
-Figures.directory <- "Figures_drafting/"
+Figures.directory <- "Figures/"
 
 ```
 
@@ -377,7 +377,7 @@ p.MAGUS.metadata.Country_distros__combi
 p.MAGUS.metadata.Country_distros__combi2 <- plot_grid(p.MAGUS.metadata.Country.count.hbar + theme(legend.position='none') + theme(strip.background = element_blank(), strip.text.y = element_blank()), p.MAGUS.metadata.Country.date.bubbleplot + y.theme.strip + theme(legend.position='bottom') + guides(size=guide_legend(order=1, nrow=1, direction = 'vertical', byrow=T)), p.MAGUS.metadata.Country.Lineage_proportion + y.theme.strip + theme(strip.background = element_blank(), strip.text.y = element_blank()) + theme(legend.position='bottom') + guides(fill=guide_legend(ncol=1, direction = 'vertical', byrow=F)), ncol=3, align="h", rel_widths = c(4,6,1), labels=c("A","B","C"), label_size = 11, vjust=1.1, scale=0.975)
 p.MAGUS.metadata.Country_distros__combi2
 
-#ggsave(plot=p.MAGUS.metadata.Country_distros__combi2, paste0(Figures.directory, "p.MAGUS.metadata.Country_distros__combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=140, device='pdf', dpi=400)
+#ggsave(plot=p.MAGUS.metadata.Country_distros__combi2, paste0(Figures.directory, "SupFig1__Dataset-demographics.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=140, device='pdf', dpi=400)
 ```
 \
 \
@@ -429,8 +429,6 @@ p.MAGUS.metadata.Country.Africa.date.bubbleplot
 # Plot together
 p.MAGUS.metadata.Country.Africa.count.hbar.bubbleplot.combi <- plot_grid(p.MAGUS.metadata.Country.Africa.count.hbar + theme(legend.position='none'), p.MAGUS.metadata.Country.Africa.date.bubbleplot + y.theme.strip, ncol=2, align="h", rel_widths = c(2,3))
 p.MAGUS.metadata.Country.Africa.count.hbar.bubbleplot.combi
-
-#ggsave(plot=p.MAGUS.metadata.Country.Africa.count.hbar.bubbleplot.combi, paste0(Figures.directory, "p.MAGUS.metadata.Country.Africa.count.hbar.bubble.combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=140, device='pdf', dpi=400)
 ```
 \
 ## Make a map of African samples
@@ -593,7 +591,7 @@ p.continent.countries.TPA_Lineage.combi
 p.continent.countries.TPA_Lineage_Af.Country.combi <- plot_grid(p.continent.countries.TPA_Lineage.combi, p.AfricanCountry.TPA_Lineage.count, ncol=1, label_size = 11, labels=c("","C"), scale=0.95)
 p.continent.countries.TPA_Lineage_Af.Country.combi
 
-#ggsave(plot=p.continent.countries.TPA_Lineage_Af.Country.combi, paste0(Figures.directory, "p.continent.countries.TPA_Lineage_Af.Country.combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=140, height=160, device='pdf', dpi=400)
+#ggsave(plot=p.continent.countries.TPA_Lineage_Af.Country.combi, paste0(Figures.directory, "SupFig3__Samples-MLineage.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=140, height=160, device='pdf', dpi=400)
 ```
 \
 \
@@ -644,9 +642,6 @@ p.Lineage_year_African_or_not
 
 p.Lineage_year_Global.African.breakdown.bar.combi <- plot_grid(p.Lineage_year_African_or_not + theme(legend.position='none') + x.theme.strip, p.Lineage_year_AfricanCountry + theme(legend.position='bottom'), ncol=1, align=T, axis = "lr", rel_heights = c(1,3), labels = "AUTO", label_size = 11)
 p.Lineage_year_Global.African.breakdown.bar.combi
-
-
-#ggsave(plot=p.Lineage_year_Global.African.breakdown.bar.combi,paste0(Figures.directory, "p.Lineage_year_Global.African.breakdown.bar.combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=140, height=180, device='pdf', dpi=400)
 ```
 \
 \
@@ -1336,7 +1331,7 @@ p.TPA.MLtree.MAGUS <- gheatmap(p.TPA.MLtree.MAGUS,
 
 p.TPA.MLtree.MAGUS
 
-#ggsave(plot=p.TPA.MLtree.MAGUS, paste0(Figures.directory, "TPA_MAGUS_Global-MLtree.lineage+continent+African-country.meta.Circular",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=280, height=220, device='pdf', dpi=600)
+#ggsave(plot=p.TPA.MLtree.MAGUS, paste0(Figures.directory, "SupFig2__FullMLtreeCirc.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=280, height=220, device='pdf', dpi=600)
 ```
 \
 \
@@ -1464,7 +1459,6 @@ p.MAGUS_Tp___Nichols.SS14.trees.wMetadata.combi <- plot_grid(p.MAGUS_Tp_Nichols.
 
 p.MAGUS_Tp___Nichols.SS14.trees.wMetadata.combi
 
-#ggsave(plot=p.MAGUS_Tp___Nichols.SS14.trees.wMetadata.combi, paste0(Figures.directory, "TPA_MAGUS_Global-MLtree.separate_SS14_Nichols_sidebyside.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=220, device='pdf', dpi=400)
 ```
 \
 \
@@ -1545,8 +1539,9 @@ p.TPA.MLtree.MAGUS_African_with_bubbleplot <- plot_grid(p.TPA.MLtree.MAGUS_Afric
 # add inset Africa map
 p.TPA.MLtree.MAGUS_African_with_bubbleplot <- p.TPA.MLtree.MAGUS_African_with_bubbleplot + draw_plot(p.African_genome_map, 0.075,0.65,0.3,0.3)
 
-# ggsave(plot=p.TPA.MLtree.MAGUS_African_with_bubbleplot, paste0(Figures.directory, "p.TPA.MLtree.MAGUS_African_with_bubbleplot.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
+p.TPA.MLtree.MAGUS_African_with_bubbleplot
 
+# ggsave(plot=p.TPA.MLtree.MAGUS_African_with_bubbleplot, paste0(Figures.directory, "SupFig13__African-MLtree+demographics.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
 ```
 \
 \
@@ -1846,8 +1841,7 @@ p.sublineage_distribution_type.time.Africa.bar <- MAGUS_Tp_Zim1_Contextual.metad
   facetted_pos_scales(y = custom_ylims.list1)
   
 p.sublineage_distribution_type.time.Africa.bar  
-  
-#ggsave(plot=p.sublineage_distribution_type.time.Africa.bar, paste0(Figures.directory, "p.sublineage_distribution_type.time.Africa.bar.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=140, height=140, device='pdf', dpi=400)
+
 ```
 \
 \
@@ -2028,7 +2022,7 @@ p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates_with_chorddiag <- plot_grid(p.p.co
 
 p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates_with_chorddiag
 
-# ggsave(plot=p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates_with_chorddiag, paste0(Figures.directory, "p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates_with_chorddiag.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=220, device='pdf', dpi=400)
+# ggsave(plot=p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates_with_chorddiag, paste0(Figures.directory, "Fig3_Africa-MLtree-collapsed-with-chorddiag.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=220, device='pdf', dpi=400)
 ```
 \
 \
@@ -2130,7 +2124,7 @@ p.sublineage.All.pyjar.plots.collated <- plot_grid(plotlist=sublineage.All.pyjar
 
 p.sublineage.All.pyjar.plots.collated
 
-# ggsave(plot=p.sublineage.All.pyjar.plots.collated, paste0(Figures.directory, "p.sublineage.All.pyjar.plots.collated",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=280, height=280, device='pdf', dpi=400)
+# ggsave(plot=p.sublineage.All.pyjar.plots.collated, paste0(Figures.directory, "SupFig14__African-ML-subtrees.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=280, height=280, device='pdf', dpi=400)
 ```
 \
 \
@@ -2198,7 +2192,7 @@ p.sublin_multiContinent.subtree.combi <- plot_grid(sublin1.subtree, sublin_multi
 
 p.sublin_multiContinent.subtree.combi
 
-#ggsave(plot=p.sublin_multiContinent.subtree.combi, paste0(Figures.directory, "p.sublin_multiContinent.subtree.combi",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=280, height=240, device='pdf', dpi=400)
+#ggsave(plot=p.sublin_multiContinent.subtree.combi, paste0(Figures.directory, "SupFig9__Global-sublin-trees.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=280, height=240, device='pdf', dpi=400)
 ```
 \
 \
@@ -2428,8 +2422,6 @@ p.MAGUS_Tp_Sublin_accumulation.obs_Africa.split_richness <- MAGUS_Tp_Sublin_accu
   labs(title="C - Sublineage Accumulation by Country") +
   scale_color_viridis_d(option = 'D', direction=-1) + scale_fill_viridis_d(option = 'D', direction=-1)
 p.MAGUS_Tp_Sublin_accumulation.obs_Africa.split_richness
-
-#ggsave(plot=p.MAGUS_Tp_Sublin_accumulation.obs_Africa.split_richness, paste0(Figures.directory, "p.MAGUS_Tp_Sublin_accumulation.obs_Africa.split_richness .",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=120, height=120, device='pdf', dpi=400)
 ```
 \
 \
@@ -2450,8 +2442,7 @@ p.p.collapsed_MAGUS_noSing.tree.gg.hm_inset_accumulation.stacked <- ggdraw(p.p.c
               theme(plot.title = element_text(size=standard.textsize)), x=0.625, y=0.15, width=0.35, height=0.55)
 p.p.collapsed_MAGUS_noSing.tree.gg.hm_inset_accumulation.stacked
 
-
-#ggsave(plot=p.p.collapsed_MAGUS_noSing.tree.gg.hm_inset_accumulation.stacked, paste0(Figures.directory, "p.p.collapsed_MAGUS_noSing.tree.gg.hm_inset_accumulation.stacked.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=180, device='pdf', dpi=400)
+#ggsave(plot=p.p.collapsed_MAGUS_noSing.tree.gg.hm_inset_accumulation.stacked, paste0(Figures.directory, "Fig2_CollapsedTree+accumulations.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=180, device='pdf', dpi=400)
 ```
 \
 \
@@ -2664,7 +2655,7 @@ p.UK.SA__sublineage_region.pres_with_accum.curve.combi2 <- plot_grid(p.UK.SA__su
 
 p.UK.SA__sublineage_region.pres_with_accum.curve.combi2
 
-#ggsave(plot=p.UK.SA__sublineage_region.pres_with_accum.curve.combi2, paste0(Figures.directory, "p.UK.SA__sublineage_region.pres_with_accum.curve.combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=200, device='pdf', dpi=400)
+#ggsave(plot=p.UK.SA__sublineage_region.pres_with_accum.curve.combi2, paste0(Figures.directory, "SupFig12__SA-Regional-Sublin-detection.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=200, device='pdf', dpi=400)
 ```
 \
 \
@@ -2851,14 +2842,11 @@ p.gender_sublineage_counts.barh
 # Plot sublineage gender distro with gender upsetR plot
 p.gender_sublineage_counts.upsetR_barh.combi <- plot_grid(p.gender_sublineage_counts.barh + labs(title="A- Gender distribution per Sublineage"), p.gender_sublineage_counts.upsetR.c, rel_widths = c(4,3))
 p.gender_sublineage_counts.upsetR_barh.combi
-#ggsave(plot=p.gender_sublineage_counts.upsetR_barh.combi, paste0(Figures.directory, "p.gender_sublineage_counts.upsetR_barh.combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=180, device='pdf', dpi=400)
 
 
 # Plot continental gender distro with sublineage distro
 p.gender_sublineage_counts.combi2 <- plot_grid(p.gender_Continent_counts.hbar.combi, p.gender_sublineage_counts.barh + labs(title="B - Gender distribution per Sublineage") + legend.strip, rel_widths = c(3,3))
 p.gender_sublineage_counts.combi2
-
-#ggsave(plot=p.gender_sublineage_counts.combi, paste0(Figures.directory, "p.gender_sublineage_counts.combi2.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=220, device='pdf', dpi=400)
 
 
 # Plot piechart, continent distro and sublineage distro
@@ -2868,9 +2856,6 @@ p.gender_Continents.hbar_pie.combi <- plot_grid(p.gender_all.pie + labs(title="A
 p.gender_sublineage_counts.combi3 <- plot_grid(p.gender_Continents.hbar_pie.combi, p.gender_sublineage_counts.barh + labs(title="C - Gender distribution per Sublineage") + legend.strip, rel_widths = c(3,3))
 p.gender_sublineage_counts.combi3
 
-#ggsave(plot=p.gender_sublineage_counts.combi3, paste0(Figures.directory, "p.gender_sublineage_counts.combi3.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=190, height=220, device='pdf', dpi=400)
-
-
 
 # Piechart + Continent + Country + Sublins
 p.gender_Continents_Country.hbar_pie.combi <- plot_grid(p.gender_all.pie + labs(title="A - Gender distribution of genomes") + theme(plot.title = element_text(hjust = 0.5)), p.gender_Continent_counts.hbar + labs(title="B - Gender distribution by continent") + legend.strip, p.gender_Country_counts.hbar+ labs(title="C - Gender distribution in\nAfrican countries"), ncol=1, rel_heights = c(4,2,3))
@@ -2878,8 +2863,7 @@ p.gender_Continents_Country.hbar_pie.combi <- plot_grid(p.gender_all.pie + labs(
 p.gender_sublineage_counts.combi4 <- plot_grid(p.gender_Continents_Country.hbar_pie.combi, p.gender_sublineage_counts.barh + labs(title="D - Gender distribution per Sublineage") + legend.strip, rel_widths = c(3,3))
 p.gender_sublineage_counts.combi4
 
-#ggsave(plot=p.gender_sublineage_counts.combi4, paste0(Figures.directory, "p.gender_sublineage_counts.combi4.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=190, height=220, device='pdf', dpi=400)
-
+#ggsave(plot=p.gender_sublineage_counts.combi4, paste0(Figures.directory, "SupFig15__gender-sublineage-combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=190, height=220, device='pdf', dpi=400)
 ```
 \
 \
@@ -3136,8 +3120,6 @@ p.AMR.byCountry.barh <- d.sublineage.AMR.continental.barh %>%
   y.facet.text.rotate +
   labs(y="Country", x="Genome Count",fill="Macrolide\nResistance\nAllele") 
 p.AMR.byCountry.barh
-
-#ggsave(plot=p.AMR.byCountry.barh, paste0(Figures.directory, "p.AMR.byCountry.barh.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=140, height=180, device='pdf', dpi=400)
 ```
 \
 \
@@ -3171,7 +3153,7 @@ p.sublineage.AMR.continental.barh__by.sublin.regionality_combi <- plot_grid(p.su
 
 p.sublineage.AMR.continental.barh__by.sublin.regionality_combi
 
-#ggsave(plot=p.sublineage.AMR.continental.barh__by.sublin.regionality_combi, paste0(Figures.directory, "p.sublineage.AMR.continental.barh__by.sublin.regionality_combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
+#ggsave(plot=p.sublineage.AMR.continental.barh__by.sublin.regionality_combi, paste0(Figures.directory, "SupFig16__Macrolide-sublin-barh.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
 ```
 \
 \
@@ -3332,7 +3314,7 @@ p.AMR.by.Country.barh_with_Sankey2_combi <- plot_grid(p.AMR.byCountry.barh + the
 
 p.AMR.by.Country.barh_with_Sankey2_combi
 
-#ggsave(plot=p.AMR.by.Country.barh_with_Sankey2_combi, paste0(Figures.directory, "p.AMR.by.Country.barh_with_Sankey2_combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=210, height=180, device='pdf', dpi=400)
+#ggsave(plot=p.AMR.by.Country.barh_with_Sankey2_combi, paste0(Figures.directory, "Fig4__Macrolide-Country-barh+Sankey.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=210, height=180, device='pdf', dpi=400)
 ```
 \
 \
@@ -3360,8 +3342,6 @@ p.sublineage.AMR.SouthAfrica_bubbleplot <- d.sublineage.AMR.continental.barh %>%
   labs(title="Macrolide Resistant Sublineages in South Africa") 
 p.sublineage.AMR.SouthAfrica_bubbleplot
 
-
-#ggsave(plot=p.sublineage.AMR.SouthAfrica_bubbleplot, paste0(Figures.directory, "p.sublineage.AMR.SouthAfrica_bubbleplot.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
 ```
 \
 \
@@ -3407,7 +3387,7 @@ p.sublin16.AMR.tree.hm <- p.sublin16.AMR.tree.hm +
 
 p.sublin16.AMR.tree.hm
 
-#ggsave(plot=p.sublin16.AMR.tree.hm, paste0(Figures.directory, "p.sublin16.AMR.tree.hm.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=140, height=120, device='pdf', dpi=400)
+#ggsave(plot=p.sublin16.AMR.tree.hm, paste0(Figures.directory, "SupFig18__sublin16-AMR-tree.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=140, height=120, device='pdf', dpi=400)
 ```
 \
 \
@@ -3843,7 +3823,7 @@ p.SA_macrolides_temporal.barp_with_sublin_bubble_facet.res <- plot_grid(p.SA.Sub
 
 p.SA_macrolides_temporal.barp_with_sublin_bubble_facet.res
 
-# ggsave(plot=p.SA_macrolides_temporal.barp_with_sublin_bubble_facet.res, paste0(Figures.directory, "p.SA_macrolides_temporal.barp_with_sublin_bubble_facet.res.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=160, height=200, device='pdf', dpi=400)
+# ggsave(plot=p.SA_macrolides_temporal.barp_with_sublin_bubble_facet.res, paste0(Figures.directory, "SupFig17__SA-macrolide-sublins-temporal.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=160, height=200, device='pdf', dpi=400)
 ```
 \
 \
@@ -3903,8 +3883,6 @@ p.temporal.sublineages.Region.counts.bubbleplot.facetwrap <- Temporal_SA.subline
   labs(y="Sublineage", x="Collection Year") +
   theme(legend.position='bottom')
 p.temporal.sublineages.Region.counts.bubbleplot.facetwrap
-
-# ggsave(plot=p.temporal.sublineages.Region.counts.bubbleplot.facetwrap, paste0(Figures.directory, "p.temporal.sublineages.Region.counts.bubbleplot.facetwrap.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=160, height=160, device='pdf', dpi=400)
 ```
 \
 \
@@ -4043,7 +4021,7 @@ p.SA.gg.scatterpie.Sublineage_region.sublineage.combi
 p.SA.gg.scatterpie.Sublineage_region.sublineage.combi <- plot_grid(SA.gg.scatterpie.sublineage.localisation, p.SA.region.distros.combo, ncol=1, labels=c("A",""), label_size=standard.textsize, rel_heights = c(2,3))
 p.SA.gg.scatterpie.Sublineage_region.sublineage.combi
 
-# ggsave(plot=p.SA.gg.scatterpie.TPAlineage_region.sublineage.combi.MLin, paste0(Figures.directory, "TPA_SA_Sample-sublineage-distros+Map.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=185, device='pdf', dpi=800)
+# ggsave(plot=p.SA.gg.scatterpie.TPAlineage_region.sublineage.combi.MLin, paste0(Figures.directory, "SupFig11__SA-map+distros.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=185, device='pdf', dpi=800)
 ```
 \
 \
@@ -4151,7 +4129,7 @@ p.MexicoA_focussed_SS14_subtree.hm <- plot_SA_subtree_with_metadata__samplename(
 p.MexicoA_focussed_SS14_subtree.hm
 
 
-#ggsave(plot=p.MexicoA_focussed_SS14_subtree.hm, paste0(Figures.directory, "p.MexicoA_focussed_SS14_subtree.hm.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
+#ggsave(plot=p.MexicoA_focussed_SS14_subtree.hm, paste0(Figures.directory, "SupFig10__MexicoA-SS14-subtree.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
 ```
 \
 \
@@ -4360,7 +4338,7 @@ p.R2Tip_Lineage.comparison_combi <- plot_grid(p.R2Tip_Lineage.comparison_combi.t
 
 p.R2Tip_Lineage.comparison_combi
 
-#ggsave(plot=p.R2Tip_Lineage.comparison_combi, paste0(Figures.directory, "p.R2Tip_Lineage.comparison_combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
+#ggsave(plot=p.R2Tip_Lineage.comparison_combi, paste0(Figures.directory, "SupFig7__R2Tip-Lineage-comparison.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=180, device='pdf', dpi=400)
 ```
 \
 \
@@ -4424,7 +4402,6 @@ p.BEAST_tree_R2T_BSkyline__Combi <- plot_grid(p.BEAST_R2T_BSkyline__combi, p.BEA
 
 p.BEAST_tree_R2T_BSkyline__Combi 
 
-#ggsave(plot=p.BEAST_tree_R2T_BSkyline__Combi , paste0(Figures.directory, "p.BEAST_tree_R2T_BSkyline__Combi.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=240, device='pdf', dpi=400)
 ```
 \
 \
@@ -4434,7 +4411,7 @@ p.BEAST_full.SS14_colored_transitions_with_meta <- plot_SA_subtree_with_metadata
 
 p.BEAST_full.SS14_colored_transitions_with_meta
 
-#ggsave(plot=p.BEAST_full.SS14_colored_transitions_with_meta, paste0(Figures.directory, "p.BEAST_full.SS14_colored_transitions_with_meta.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=250, device='pdf', dpi=400)
+#ggsave(plot=p.BEAST_full.SS14_colored_transitions_with_meta, paste0(Figures.directory, "SupFig6__BEAST-SS14-transitions-tree.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=180, height=250, device='pdf', dpi=400)
 ```
 \
 \
@@ -4824,7 +4801,7 @@ p.beast.subtree.list_combi1 <- plot_grid(beast.subtree.list[[2]], p.beast.subtre
 p.beast.subtree.list_combi1
 
 
-#ggsave(plot=p.beast.subtree.list_combi1, paste0(Figures.directory, "p.beast.subtree.list_combi1.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=240, height=240, device='pdf', dpi=400)
+#ggsave(plot=p.beast.subtree.list_combi1, paste0(Figures.directory, "SupFig8__beast-subtrees.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=240, height=240, device='pdf', dpi=400)
 ```
 \
 \
@@ -5015,7 +4992,6 @@ p.full_ML_anc.tree.circ.gg.meta <- gheatmap(p.full_ML_anc.tree.circ.gg.meta, tre
 
 p.full_ML_anc.tree.circ.gg.meta
 
-#ggsave(plot=p.full_ML_anc.tree.circ.gg.meta, paste0(Figures.directory, "TPA_MAGUS_Global-MLtree.lineage+continent+African-country__ANC.meta.Circular",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=280, height=220, device='pdf', dpi=600)
 ```
 \
 \
@@ -5186,7 +5162,8 @@ p.African_node_descendant_sublins_sankey_pos <- plot_grid("", p.African_node_des
 p.full_ML_anc.tree.circ_with_descendant.sankey <- plot_grid(p.full_ML_anc.tree.circ.gg.meta + theme(plot.margin = margin(-5, -5, -4, 0)), p.African_node_descendant_sublins_sankey_pos, ncol=1, rel_heights = c(6,2), labels = c("A", "B"), label_size=11 )
 p.full_ML_anc.tree.circ_with_descendant.sankey
 
-#ggsave(plot=p.full_ML_anc.tree.circ_with_descendant.sankey, paste0(Figures.directory, "TPA_MAGUS_Global-MLtree.lineage+continent+African-country__ANC.meta.Circular_w_Sankey.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=280, height=240, device='pdf', dpi=600)
+
+#ggsave(plot=p.full_ML_anc.tree.circ_with_descendant.sankey, paste0(Figures.directory, "Fig1__Global-MLtree+Sankey.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=280, height=240, device='pdf', dpi=600)
 ```
 \
 \
@@ -5210,14 +5187,11 @@ for (current.node in c(1584, 1640, 1746, 2113, 2216, 2683, 2750) ) {
 }
 #MAGUS_ML_ASR_subtrees
 
-# ggsave(plot=p.MAGUS_ML_ASR_subtrees_list.1, paste0(Figures.directory, "p.MAGUS_ML_ASR_subtrees_list.1.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=220, device='pdf', dpi=400)
-
-
 # Only look at 4 main clades (since the others are less informative)
 p.MAGUS_ML_ASR_subtrees_list.2 <- plot_grid(plotlist=MAGUS_ML_ASR_subtrees[1:4], labels = c("A - a1584", "B - a1640", "C - a1746", "D - a2113"), label_size = 11)
 p.MAGUS_ML_ASR_subtrees_list.2
 
-# ggsave(plot=p.MAGUS_ML_ASR_subtrees_list.2, paste0(Figures.directory, "p.MAGUS_ML_ASR_subtrees_list.2.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=220, device='pdf', dpi=400)
+# ggsave(plot=p.MAGUS_ML_ASR_subtrees_list.2, paste0(Figures.directory, "SupFig5__ML-ASR-subtrees-list2.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=220, device='pdf', dpi=400)
 ```
 \
 \
@@ -5265,7 +5239,7 @@ p.MAGUS_Tp___Nichols.SS14.ANC_trees.wMetadata.combi <- plot_grid(p.MAGUS_Tp_Nich
 
 p.MAGUS_Tp___Nichols.SS14.ANC_trees.wMetadata.combi
 
-# ggsave(plot=p.MAGUS_Tp___Nichols.SS14.ANC_trees.wMetadata.combi, paste0(Figures.directory, "TPA_MAGUS_Global-MLtree.ANC_separate_SS14_Nichols_sidebyside.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=220, device='pdf', dpi=400)
+# ggsave(plot=p.MAGUS_Tp___Nichols.SS14.ANC_trees.wMetadata.combi, paste0(Figures.directory, "SupFig4__Global-MLtree.ANC-SS14+Nichols.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=220, height=220, device='pdf', dpi=400)
 ```
 \
 \
@@ -5351,7 +5325,7 @@ p.sublineages_pbp_M625V.barplot <- MAGUS_Tp_Zim1_Contextual.metadata %>%
 
 p.sublineages_pbp_M625V.barplot
 
-# ggsave(plot=p.sublineages_pbp_M625V.barplot, paste0(Figures.directory, "p.sublineages_pbp_M625V.barplot.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=140, height=180, device='pdf', dpi=400)
+# ggsave(plot=p.sublineages_pbp_M625V.barplot, paste0(Figures.directory, "SupFig19__pbp-M625V-subin-barh.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=140, height=180, device='pdf', dpi=400)
 ```
 \
 \
