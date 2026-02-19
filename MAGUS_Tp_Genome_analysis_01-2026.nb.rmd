@@ -739,8 +739,8 @@ MAGUS.context.pinecone.clusters2 %>%
   summarise(count=n()) 
   
 MAGUS_Tp_sublineages.meta <- MAGUS.context.pinecone.clusters2 %>%
-  mutate(Sublineage2024 = Sublin.sing.num) %>%
-  select(Taxa, Sublineage2024) %>%
+  mutate(Sublineage2026 = Sublin.sing.num) %>%
+  select(Taxa, Sublineage2026) %>%
   column_to_rownames("Taxa")
 
 #Sublin.make.palette <- createPalette(MAGUS.context.pinecone.clusters2 %>% filter(!grepl("Singleton", Sublin.sing.num)) %>% distinct(Sublin.sing.num) %>% nrow(),  c("#ff0000", "#00ff00", "#0000ff"))
@@ -1300,7 +1300,7 @@ p.TPA.MLtree.MAGUS <- gheatmap(p.TPA.MLtree.MAGUS,
 # Add TPA sublineage (redefined for new dataset)
 p.TPA.MLtree.MAGUS <- gheatmap(p.TPA.MLtree.MAGUS,
                             MAGUS_Tp_sublineages.meta, color=NULL,width=0.075,offset=(2*TPA.MLtree.MAGUS.heatmap.interval), colnames_angle=-45,colnames_offset_y=0.02, hjust=-0.0,font.size=text.size.within-0.5) + 
-  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2024", guide = guide_legend(order = 3,ncol=4)) +
+  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2026", guide = guide_legend(order = 3,ncol=4)) +
   theme.text.size + theme(legend.key.size = unit(0.50,"line"),legend.position='right') +
   new_scale_fill()
 
@@ -1374,7 +1374,7 @@ p.MAGUS_Tp_SS14.tree <- gheatmap(p.MAGUS_Tp_SS14.tree,
 # Add TPA sublineage (redefined for new dataset)
 p.MAGUS_Tp_SS14.tree <- gheatmap(p.MAGUS_Tp_SS14.tree,
                             MAGUS_Tp_sublineages.meta, color=NULL,width=0.075,offset=(2*MAGUS_Tp_SS14.tree.heatmap.interval), colnames_angle=45,colnames_offset_y=0.02, hjust=1.0,font.size=text.size.within-0.5) + 
-  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2024", guide = guide_legend(order = 3,ncol=4)) +
+  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2026", guide = guide_legend(order = 3,ncol=4)) +
   theme.text.size + theme(legend.key.size = unit(0.50,"line"),legend.position='right') +
   new_scale_fill()
 
@@ -1425,7 +1425,7 @@ p.MAGUS_Tp_Nichols.tree <- gheatmap(p.MAGUS_Tp_Nichols.tree,
 # Add TPA sublineage (redefined for new dataset)
 p.MAGUS_Tp_Nichols.tree <- gheatmap(p.MAGUS_Tp_Nichols.tree,
                             MAGUS_Tp_sublineages.meta, color=NULL,width=0.075,offset=(2*MAGUS_Tp_Nichols.tree.heatmap.interval), colnames_angle=45,colnames_offset_y=0.02, hjust=1.0,font.size=text.size.within-0.5) + 
-  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2024", guide = guide_legend(order = 3,ncol=4)) +
+  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2026", guide = guide_legend(order = 3,ncol=4)) +
   theme.text.size + theme(legend.key.size = unit(0.50,"line"),legend.position='right') +
   new_scale_fill()
 
@@ -1506,7 +1506,7 @@ p.TPA.MLtree.MAGUS_African <- gheatmap(MAGUS_Tp_African.tree.gg,
 # Add New 2024 sublineage info
 p.TPA.MLtree.MAGUS_African <- gheatmap(p.TPA.MLtree.MAGUS_African,
                             MAGUS_Tp_sublineages.meta, color=NULL,width=0.05,offset=(0.6*TPA.MLtree.MAGUS.African.heatmap.interval), colnames_angle=40, colnames_offset_y=0.02, hjust=1.0, font.size=text.size.within-0.5) + 
-  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2024", guide = guide_legend(order = 3,ncol=4), na.value = "grey95") +
+  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2026", guide = guide_legend(order = 3,ncol=4), na.value = "grey95") +
   #theme.text.size + theme(legend.key.size = unit(0.50,"line"),legend.position='right') +
   new_scale_fill()
 
@@ -1559,8 +1559,8 @@ p.MAGUS.metadata.Sublineage.count.hbar <- MAGUS_Tp_Zim1_Contextual.metadata %>%
   y.facet.text.rotate +
   geom_text(aes(y=Sublin.sing.num, x=Count+20, label=Count), size=text.size.within-0.5) +
   coord_cartesian(xlim=c(0,550)) +
-  labs(y="Sublineage", x="Sample Count", fill="Sublineage\n2024") +
-  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2024", guide = guide_legend(order = 1,ncol=4)) +
+  labs(y="Sublineage", x="Sample Count", fill="Sublineage\n2026") +
+  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2026", guide = guide_legend(order = 1,ncol=4)) +
   guides(fill=guide_legend(order=1, ncol=4, direction = 'vertical', byrow=T)) +
   x.theme.axis.rotate.angle
 p.MAGUS.metadata.Sublineage.count.hbar
@@ -4101,9 +4101,9 @@ treemeta.contextual.Year_sampname <- MAGUS_Tp_Zim1_Contextual.metadata %>%
   column_to_rownames("Sample_Name")
 
 MAGUS_Tp_sublineages.meta_sampname <- MAGUS.context.pinecone.clusters2 %>%
-  mutate(Sublineage2024 = Sublin.sing.num) %>%
+  mutate(Sublineage2026 = Sublin.sing.num) %>%
   left_join(MAGUS_Tp_Zim1_Contextual.metadata, by=c("Taxa"="Cleaned_fastq_id")) %>%
-  select(Sample_Name, Sublineage2024) %>%
+  select(Sample_Name, Sublineage2026) %>%
   column_to_rownames("Sample_Name")
   
 
@@ -4980,7 +4980,7 @@ p.full_ML_anc.tree.circ.gg.meta <- gheatmap(p.full_ML_anc.tree.circ.gg.meta, tre
 # Add TPA sublineage (redefined for new dataset)
 p.full_ML_anc.tree.circ.gg.meta <- gheatmap(p.full_ML_anc.tree.circ.gg.meta,
                             MAGUS_Tp_sublineages.meta, color=NULL,width=0.075,offset=(2*full_ML_anc.tree.circ.gg.interval), colnames_angle=-45,colnames_offset_y=0.02, hjust=-0.0,font.size=text.size.within-0.5) + 
-  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2024", guide = guide_legend(order = 4,ncol=4)) +
+  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2026", guide = guide_legend(order = 4,ncol=4)) +
   theme.text.size + theme(legend.key.size = unit(0.50,"line"),legend.position='right') +
   new_scale_fill()
 
@@ -5018,7 +5018,7 @@ p.TPA.MLtree.MAGUS <- gheatmap(p.TPA.MLtree.MAGUS,
 # Add TPA sublineage (redefined for new dataset)
 p.TPA.MLtree.MAGUS <- gheatmap(p.TPA.MLtree.MAGUS,
                             MAGUS_Tp_sublineages.meta, color=NULL,width=0.075,offset=(2*TPA.MLtree.MAGUS.heatmap.interval), colnames_angle=-45,colnames_offset_y=0.02, hjust=-0.0,font.size=text.size.within-0.5) + 
-  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2024", guide = guide_legend(order = 3,ncol=4)) +
+  scale_fill_manual(breaks=MAGUS.context.pinecone.colors$Sublin.sing.num, values=MAGUS.context.pinecone.colors$sublin.cols, name="Sublineage\n2026", guide = guide_legend(order = 3,ncol=4)) +
   theme.text.size + theme(legend.key.size = unit(0.50,"line"),legend.position='right') +
   new_scale_fill()
 
