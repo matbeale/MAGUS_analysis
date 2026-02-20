@@ -460,8 +460,8 @@ MAGUS.African.country.counts.coords <- MAGUS.African.country.counts %>%
 # Plot map
 p.African_genome_map <- Africa.shapefile %>% 
   mutate(MAGUS_country=ifelse(ADM0_NAME %in% gsub("South_Africa", "South Africa", continental.country.cols.brew3$Geo_Country), ADM0_NAME, NA)) %>%
-  ggplot() + ggrastr::rasterise(geom_sf(aes(fill=MAGUS_country), color="grey65", size = 0.05, alpha=0.75), dpi=400) + 
-  scale_fill_manual(values=continental.country.cols.brew3$country.col, breaks=gsub("South_Africa", "South Africa", continental.country.cols.brew3$Geo_Country), na.value = "grey90") +
+  ggplot() + ggrastr::rasterise(geom_sf(aes(fill=MAGUS_country), color="grey65", size = 0.015, alpha=0.75), dpi=400) + 
+  scale_fill_manual(values=continental.country.cols.brew3$country.col, breaks=gsub("South_Africa", "South Africa", continental.country.cols.brew3$Geo_Country), na.value = "grey95") +
   theme_void() + theme(legend.position='none') +
   new_scale_color() +
   #new_scale_fill() +
@@ -1866,10 +1866,12 @@ Chord diagram showing sharing of sublineages between countries?
 # Prepare metadata and colors
 MAGUS_Tp_Zim1_Contextual.country_sublineage_counts <- MAGUS_Tp_Zim1_Contextual.metadata %>%
   filter(Continent=="Africa", Sublin.sing.num!="Singleton") %>%
+  arrange(as.numeric(Sublin.sing.num)) %>%
+  mutate(Sublin.sing.num = factor(Sublin.sing.num, unique(Sublin.sing.num))) %>%
   group_by(Sublin.sing.num, Geo_Country) %>%
   summarise(count=n()) %>%
   ungroup() %>% 
-  arrange(Sublin.sing.num,Geo_Country)
+  arrange(Sublin.sing.num, Geo_Country)
 
 # Colors need to be provided as a labelled vector in the order they appear in the dataset
 circos.cols.African.sublineage <- MAGUS_Tp_Zim1_Contextual.country_sublineage_counts %>% 
@@ -2009,7 +2011,7 @@ p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates <- p.p.collapsed_MAGUS_Africa.tree
   facet_widths(c(`A - Collapsed Sublineage Phylogeny` = 0.8, `B - Sample Count by Country` = 0.55))
 
 # Add map to plot # 0.8,0.375,0.25,0.25
-p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates <- p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates + draw_plot(p.African_genome_map, x=0.75,y=0.4,width=0.25,height=0.25)
+p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates <- p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates + draw_plot(p.African_genome_map, x=0.725,y=0.25,width=0.4,height=0.4)
 
 p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates
 ```
@@ -2022,7 +2024,7 @@ p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates_with_chorddiag <- plot_grid(p.p.co
 
 p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates_with_chorddiag
 
-# ggsave(plot=p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates_with_chorddiag, paste0(Figures.directory, "Fig3_Africa-MLtree-collapsed-with-chorddiag.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=220, device='pdf', dpi=400)
+# ggsave(plot=p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates_with_chorddiag, paste0(Figures.directory, "Fig3_Africa-MLtree-collapsed-with-chorddiag.",format(Sys.Date(),"%Y%m%d"),".pdf"), units='mm', width=200, height=240, device='pdf', dpi=400)
 ```
 \
 \
