@@ -63,8 +63,9 @@ Specify some input files and clean datasets
 
 ################################################################################################
 # Main Metadata sheet
-MAGUS_Tp_Zim1_Contextual.metadata.file <- paste0(Data_directory, "SuppTable1_MAGUS_All-Genome-Metadata.csv")
-MAGUS_Tp_Zim1_Contextual.metadata <- read.csv(MAGUS_Tp_Zim1_Contextual.metadata.file)
+MAGUS_Tp_Zim1_Contextual.metadata.file <- paste0(Data_directory, "SuppTable1_MAGUS_All-Genome-Metadata.xlsx")
+MAGUS_Tp_Zim1_Contextual.metadata <- read_excel(MAGUS_Tp_Zim1_Contextual.metadata.file)
+
 
 # Australian metadata (fully anonymised gender information unlinked to samples, due to ethical constraints)
 Australian_Tp_gender_pseudonymised.file <- paste0(Data_directory,"Taouk_Tp_2022__metadata_pseudonymised.xlsx")
@@ -3641,7 +3642,7 @@ SA_sublineage_region.target_SC <- SA_sublineage_region.cov_richness_filt %>%
 SA_sublineage_region.cov_std_richness <- SA_sublineage_region.cov_richness_filt %>%
   group_by(Assemblage) %>%
   arrange(abs(SC - SA_sublineage_region.target_SC)) %>%
-  slice(1)
+  dplyr::slice(1)
 SA_sublineage_region.cov_std_richness
 
 
@@ -5128,7 +5129,7 @@ unique(African_Node_Descendant_sublineages_major_summarised_nodenum.Lin.clade_or
 
 # setup colours
 sublineage.3way.sankey.colours <- filter(MAGUS.context.pinecone.colors, Sublin.sing.num %in% unique(African_Node_Descendant_sublineages_major_summarised_nodenum.Lin$Sublin.sing.num)) %>%
-  rename(Name = Sublin.sing.num, Colours = sublin.cols) %>% 
+  dplyr::rename(Name = Sublin.sing.num, Colours = sublin.cols) %>% 
   bind_rows( data.frame(Name=factor(unique(African_Node_Descendant_sublineages_major_summarised_nodenum.Lin$ancestral_node_id)), Colours= "#fec44f") ) %>%
   bind_rows(data.frame(Name=factor(c("Nichols", "SS14")), Colours=c("royalblue2","indianred1")))
 
