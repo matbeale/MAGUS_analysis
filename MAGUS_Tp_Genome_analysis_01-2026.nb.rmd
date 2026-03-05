@@ -288,6 +288,19 @@ Do some basic stats
 MAGUS_Tp_Zim1_Contextual.metadata %>% 
   group_by(Continent, Geo_Country) %>%
   summarise(count=n())
+
+# How many samples per Continent?
+MAGUS_Tp_Zim1_Contextual.metadata %>% 
+  group_by(Continent) %>%
+  summarise(count=n()) %>%
+  mutate(total = sum(count), perc = round((count/total)*100, 1))
+
+MAGUS_Tp_Zim1_Contextual.metadata %>% 
+  filter(Study_Type == "TPA-Global") %>%
+  group_by(Continent) %>%
+  summarise(count=n()) %>%
+  mutate(total = sum(count), perc = round((count/total)*100, 1))
+
   
 # How many countries?
 MAGUS_Tp_Zim1_Contextual.metadata %>% 
