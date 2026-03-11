@@ -2842,6 +2842,7 @@ MAGUS_Tp_gender_pseudonymised %>%
   mutate(total=sum(count), perc=(count/total)*100)
 
 
+# Sublineages by gender (and localisation)
 p.gender_sublineage_counts.barh <- d.gender_sublineage_counts %>%
   filter(Sublin.sing.num!="Singleton") %>%
   ggplot(aes(y=Sublin.sing.num, x=count, fill=Patient_Gender)) + 
@@ -2853,6 +2854,24 @@ p.gender_sublineage_counts.barh <- d.gender_sublineage_counts %>%
 p.gender_sublineage_counts.barh
 
 
+# Repeat sublienage gender plot specifically for South Africa
+p.gender_sublineage_counts_SAonly.barh <- MAGUS_Tp_gender_pseudonymised %>%
+  left_join(d.MAGUS.metadata.Sublineage.Africa.exclusive.descriptions, by="Sublin.sing.num") %>%
+  filter(Geo_Country == "South_Africa") %>%
+  mutate(Patient_Gender = ifelse(Patient_Gender=="-", "Unknown", Patient_Gender)) %>%
+  group_by(Sublin.sing.num, Africa.exclusive, Patient_Gender) %>%
+  summarise(count=n()) %>%
+  mutate(total.count=sum(count)) %>%
+  mutate(perc=round((count/total.count)*100,1)) %>% 
+  filter(Sublin.sing.num!="Singleton") %>%
+  ggplot(aes(y=Sublin.sing.num, x=count, fill=Patient_Gender)) + 
+  geom_barh(stat='identity', position='stack', width=0.6) +
+  theme_bw() + theme.text.size + legend.size + x.theme.axis.rotate.angle +
+  scale_fill_manual(values=TP_Gender.cols$Gender.col, breaks=TP_Gender.cols$Gender, name="Patient\nGender") +
+  labs(y="Sublineage", x="Genome Count") +
+  facet_grid(Africa.exclusive~., scales="free_y", space="free_y")
+p.gender_sublineage_counts_SAonly.barh
+# would be nice to test South African sublineages for significance in gender balance - however, most sublineages have <10 samples, so statistical robustness would be extremely limited. 
 
 
 # Plot sublineage gender distro with gender upsetR plot
@@ -2868,6 +2887,7 @@ p.gender_sublineage_counts.combi2
 # Plot piechart, continent distro and sublineage distro
 p.gender_Continents.hbar_pie.combi <- plot_grid(p.gender_all.pie + labs(title="A - Gender distribution of genomes") + theme(plot.title = element_text(hjust = 0.5)), p.gender_Continent_counts.hbar + labs(title="B - Gender distribution by continent"), ncol=1, rel_heights = c(1,1))
 #p.gender_Continents.hbar_pie.combi
+
 
 p.gender_sublineage_counts.combi3 <- plot_grid(p.gender_Continents.hbar_pie.combi, p.gender_sublineage_counts.barh + labs(title="C - Gender distribution per Sublineage") + legend.strip, rel_widths = c(3,3))
 p.gender_sublineage_counts.combi3
