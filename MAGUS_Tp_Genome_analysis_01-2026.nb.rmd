@@ -474,7 +474,7 @@ MAGUS.African.country.counts.coords <- MAGUS.African.country.counts %>%
 # Plot map
 p.African_genome_map <- Africa.shapefile %>% 
   mutate(MAGUS_country=ifelse(ADM0_NAME %in% gsub("South_Africa", "South Africa", continental.country.cols.brew3$Geo_Country), ADM0_NAME, NA)) %>%
-  ggplot() + ggrastr::rasterise(geom_sf(aes(fill=MAGUS_country), color="grey65", size = 0.015, alpha=0.75), dpi=400) + 
+  ggplot() + ggrastr::rasterise(geom_sf(aes(fill=MAGUS_country), color="grey35", size = 0.05, alpha=0.95), dpi=400) + 
   scale_fill_manual(values=continental.country.cols.brew3$country.col, breaks=gsub("South_Africa", "South Africa", continental.country.cols.brew3$Geo_Country), na.value = "grey95") +
   theme_void() + theme(legend.position='none') +
   new_scale_color() +
