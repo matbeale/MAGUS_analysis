@@ -3294,6 +3294,24 @@ d.sublineage.AMR.continental.barh %>%
   summarise(count=n()) %>%
   mutate(total.all=sum(count), perc.all=(count/total.all)*100)
 
+# Macrolide resistance by African country and sublineage localisation
+d.sublineage.AMR.continental.barh %>%
+  filter(Continent=="Africa") %>%
+  #filter(is.Resistant=="Resistant") %>% 
+  ungroup() %>%
+  group_by(Geo_Country, Africa.exclusive, is.Resistant) %>%
+  summarise(count=n()) %>%
+  mutate(total.all=sum(count), perc.all=(count/total.all)*100)
+
+# Macrolide resistance by African country and sublineage 
+d.sublineage.AMR.continental.barh %>%
+  filter(Continent=="Africa") %>%
+  #filter(is.Resistant=="Resistant") %>% 
+  ungroup() %>%
+  group_by(Geo_Country, Sublin.sing.num, Africa.exclusive, is.Resistant) %>%
+  summarise(count=n()) %>%
+  mutate(total.all=sum(count), perc.all=(count/total.all)*100)
+
 # Info on the A2059G samples
 d.sublineage.AMR.continental.barh %>%
   filter(Resistance.allele.simple=="A2059G") %>%
