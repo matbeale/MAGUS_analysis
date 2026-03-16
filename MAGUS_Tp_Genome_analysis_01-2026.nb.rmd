@@ -1799,6 +1799,15 @@ p.countries.per.sublineage.sina
 ### Examine the flux of sublineages in Africa as a proportion of total
 \
 ```{r}
+# Temporal distribution in Africa
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  left_join(d.MAGUS.metadata.Sublineage.Africa.exclusive.descriptions, by="Sublin.sing.num") %>%
+  filter(Continent=="Africa") %>%
+  group_by(Geo_Country, Sample_Year) %>%
+  summarise(count=n()) %>%
+  mutate(total.type=sum(count), perc.type=round((count/total.type)*100,2))
+
+
 # Distribution in Africa (before and after 2010)
 MAGUS_Tp_Zim1_Contextual.metadata %>%
   left_join(d.MAGUS.metadata.Sublineage.Africa.exclusive.descriptions, by="Sublin.sing.num") %>%
@@ -1839,6 +1848,8 @@ MAGUS_Tp_Zim1_Contextual.metadata %>%
   summarise(count=n()) %>%
   mutate(total.type=sum(count), perc.type=round((count/total.type)*100,2)) 
 
+
+# Temporal distribution in Africa - plot including sublineage geo-context
 p.sublineage_distribution_type.time.Africa.bar <- MAGUS_Tp_Zim1_Contextual.metadata %>%
   left_join(d.MAGUS.metadata.Sublineage.Africa.exclusive.descriptions, by="Sublin.sing.num") %>%
   filter(Continent=="Africa") %>%
@@ -1986,7 +1997,7 @@ p.collapsed_MAGUS_Africa.tree.gg <- gheatmap(p.collapsed_MAGUS_Africa.tree.gg, t
   new_scale_fill()
 
 # Combine tree with barplot using `facet_plot`
-p.p.collapsed_MAGUS_Africa.tree.gg.hm <- p.collapsed_MAGUS_Africa.tree.gg + geom_facet(panel = "Sample Count", data = MAGUS_Tp_Zim1_Contextual.country_sublineage_counts, geom = geom_col, aes(x = count, fill = Geo_Country), orientation = 'y', width = .5) +
+p.p.collapsed_MAGUS_Africa.tree.gg.hm <- p.collapsed_MAGUS_Africa.tree.gg + geom_facet(panel = "Sample Count", data = MAGUS_Tp_Zim1_Contextual.country_sublineage_counts, geom = geom_col, aes(x = count, fill = Geo_Country), orientation = 'y', width = 0.7, color='grey95', linewidth = 0.2) +
   scale_fill_manual(values=continental.country.cols.brew3$country.col, breaks=continental.country.cols.brew3$Geo_Country) + 
   theme_tree2() +
   #theme_bw() + 
@@ -2006,7 +2017,7 @@ Or make the diagram without dates, so it is smaller
 ```{r, fig.width=10, fig.height=10}
 # Make a two panel figure containing tree and sample count
 p.p.collapsed_MAGUS_Africa.tree.gg.hm_nodates <- p.collapsed_MAGUS_Africa.tree.gg +
-  geom_facet(panel = "B - Sample Count by Country", data = MAGUS_Tp_Zim1_Contextual.country_sublineage_counts, geom = geom_col, aes(x = count, fill = Geo_Country), orientation = 'y', width = 0.55) + #, color='black', size=0.1) +
+  geom_facet(panel = "B - Sample Count by Country", data = MAGUS_Tp_Zim1_Contextual.country_sublineage_counts, geom = geom_col, aes(x = count, fill = Geo_Country), orientation = 'y', width = 0.65, color='grey95', linewidth = 0.2) + #, color='black', size=0.1) +
   scale_fill_manual(values=continental.country.cols.brew3$country.col, breaks=continental.country.cols.brew3$Geo_Country) + 
   #theme_tree2() +
   #theme_bw() + #theme(panel.border = element_blank()) + theme(strip.background = element_blank()) +
