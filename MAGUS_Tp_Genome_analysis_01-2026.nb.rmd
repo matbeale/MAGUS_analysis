@@ -3028,6 +3028,23 @@ MAGUS_Tp_Zim1_Contextual.metadata %>%
   theme_bw() + theme.text.size + legend.size + x.theme.axis.rotate.angle +
   #scale_fill_manual(values=TP_Gender.cols$Gender.col, breaks=TP_Gender.cols$Gender, name="Patient\nGender") +
   labs(y="Sublineage", x="Sample Count")
+
+# Look at orientation by country
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  left_join(d.MAGUS.metadata.Sublineage.Africa.exclusive.descriptions, by="Sublin.sing.num") %>%
+  mutate(Patient_Gender = ifelse(Patient_Gender=="-", "Unknown", Patient_Gender)) %>%
+  filter(Continent == "Africa") %>%
+  group_by(Geo_Country, Patient_SexualO) %>%
+  summarise(count=n()) %>%
+  mutate(total.per.country = sum(count), perc.country = round((count/total.per.country)*100),1)
+
+
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  left_join(d.MAGUS.metadata.Sublineage.Africa.exclusive.descriptions, by="Sublin.sing.num") %>%
+  mutate(Patient_Gender = ifelse(Patient_Gender=="-", "Unknown", Patient_Gender)) %>%
+  filter(Continent == "Africa") %>%
+  arrange(rev(Patient_SexualO)) %>%
+  select(Geo_Country, Patient_SexualO, Sublin.sing.num)
 ```
 
 \
