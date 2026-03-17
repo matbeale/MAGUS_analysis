@@ -2981,6 +2981,47 @@ MAGUS_Tp_Zim1_Contextual.metadata %>%
   mutate(Patient_Gender = ifelse(Patient_Gender=="-", "Unknown", Patient_Gender)) %>%
   group_by(Sublin.sing.num, Patient_Gender, Patient_SexualO, Africa.exclusive) %>%
   summarise(count=n()) %>%
+  ungroup() %>%
+  group_by(Sublin.sing.num) %>%
+  mutate(total.per.sublin = sum(count), perc.per.sublin = round((count/total.per.sublin)*100,1))
+
+# Look at orientation distro for specific sublineages
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  filter(Sublin.sing.num!="Singleton") %>%
+  filter(Sublin.sing.num %in% c("1","2","9")) %>%
+  left_join(d.MAGUS.metadata.Sublineage.Africa.exclusive.descriptions, by="Sublin.sing.num") %>%
+  mutate(Patient_Gender = ifelse(Patient_Gender=="-", "Unknown", Patient_Gender)) %>%
+  group_by(Sublin.sing.num, Patient_Gender, Patient_SexualO, Africa.exclusive) %>%
+  summarise(count=n()) %>%
+  ungroup() %>%
+  group_by(Sublin.sing.num) %>%
+  mutate(total.per.sublin = sum(count), perc.per.sublin = round((count/total.per.sublin)*100,1))
+
+# check those sublineages for country
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  filter(Sublin.sing.num!="Singleton") %>%
+  filter(Sublin.sing.num %in% c("1","2","9")) %>%
+  left_join(d.MAGUS.metadata.Sublineage.Africa.exclusive.descriptions, by="Sublin.sing.num") %>%
+  mutate(Patient_Gender = ifelse(Patient_Gender=="-", "Unknown", Patient_Gender)) %>%
+  group_by(Sublin.sing.num, Patient_SexualO, Geo_Country) %>%
+  summarise(count=n()) %>%
+  ungroup() %>%
+  group_by(Sublin.sing.num) %>%
+  mutate(total.per.sublin = sum(count), perc.per.sublin = round((count/total.per.sublin)*100,1))
+
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  filter(Sublin.sing.num %in% c("1","2","9")) %>%
+  left_join(d.MAGUS.metadata.Sublineage.Africa.exclusive.descriptions, by="Sublin.sing.num") %>%
+  arrange(Sublin.sing.num) %>%
+  select(Geo_Country, Sublin.sing.num, Beale_2021_Sublineage, Patient_Gender, Patient_SexualO)
+
+
+MAGUS_Tp_Zim1_Contextual.metadata %>%
+  filter(Sublin.sing.num!="Singleton") %>%
+  left_join(d.MAGUS.metadata.Sublineage.Africa.exclusive.descriptions, by="Sublin.sing.num") %>%
+  mutate(Patient_Gender = ifelse(Patient_Gender=="-", "Unknown", Patient_Gender)) %>%
+  group_by(Sublin.sing.num, Patient_Gender, Patient_SexualO, Africa.exclusive) %>%
+  summarise(count=n()) %>%
   ggplot(aes(y=Sublin.sing.num, x=count, fill=Patient_SexualO)) + 
   geom_barh(stat='identity', position='stack', width=0.6) +
   facet_grid(Africa.exclusive~., scales="free_y", space="free_y") +
