@@ -1,7 +1,7 @@
-# Analysis of African T. pallidum genomes (including from the MAGUS study)
+# Analysis of African _T. pallidum_ genomes (including from the MAGUS study)
 
 
-Raw & intermediate data, code, and analysis underlying analysis of T. pallidum subspecies pallidum genome dynamics from Africa, contextualised using global genomes. Includes a complete RNotebook including primary analysis and figure generation. 
+Raw & intermediate data, code, and analysis underlying analysis of _T. pallidum_ subspecies _pallidum_ genome dynamics from Africa, contextualised using global genomes. Includes a complete RNotebook including primary analysis and figure generation. 
  
 ## Code testing
 To use this code, first clone the repo
