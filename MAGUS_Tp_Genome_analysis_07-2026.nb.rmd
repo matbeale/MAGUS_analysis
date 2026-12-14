@@ -14,7 +14,14 @@ Make a clean environment
 ```{r}
 packages.list <- c("tidyverse","cowplot","ggtree","treeio","tidytree","treespace","ggnewscale","phytools","devtools","rPinecone","ape","RColorBrewer","lubridate","readxl","ggforce","ggstance","network","ggnetwork","igraph","intergraph","ggridges","ggbeeswarm","scatterpie","readxl","Polychrome", "maps","mapdata","broom","ggrepel", "sf", "ggh4x","ggupset","ggsankey","circlize","iNEXT","ggvenn", "lme4","ggeffects", "furrr")
 
+# Load packages into environment
 for(pkg in packages.list){eval(bquote(library(.(pkg))))}
+
+
+# Capture package versions used
+for (package_name in packages.list) {
+  cat(package_name, as.character(packageVersion(package_name)), "\n")
+}
 ```
 
 Set shortcuts
