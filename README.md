@@ -10,7 +10,7 @@ git clone https://github.com/matbeale/MAGUS_analysis
 ```
 
 
-Then open the RNotebook (`MAGUS_Tp_Genome_analysis_01-2026.nb.rmd`) using Rstudio.
+Then open the RNotebook (`MAGUS_Tp_Genome_analysis_07-2026.nb.rmd`) using Rstudio.
 \
 <br />
 
