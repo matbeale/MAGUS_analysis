@@ -140,8 +140,8 @@ MAGUS_Tp_Zim1.contextual.gubbins.phylo_jittered.file <- paste0(Data_directory,"M
 
 #####
 # Recombination blocks premasked and masked by Gubbins
-MAGUS_Recombination.file <- "/Users/mb29/Papers/MAGUS_Treponema_Genomes__2026/MAGUS_analysis/Data_Files/MAGUS_1376_recombination_block_table.xlsx"
-
+#MAGUS_Recombination.file <- "/Users/mb29/Papers/MAGUS_Treponema_Genomes__2026/MAGUS_analysis/Data_Files/MAGUS_1376_recombination_block_table.xlsx"
+MAGUS_Recombination.file <- paste0(Data_directory,"MAGUS_1376_recombination_block_table.xlsx")
 ```
 \
 \
